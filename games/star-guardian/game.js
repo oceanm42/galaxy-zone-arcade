@@ -138,7 +138,7 @@
 
   GZ.boot({
     slug: 'star-guardian',
-    touchLayout: 'lr-ud-a',
+    touchLayout: 'lr-ud-ab',
     hud: ['score', 'lives', 'level'],
     controlsHelp: [
       ['←/→', 'Accelerate'],

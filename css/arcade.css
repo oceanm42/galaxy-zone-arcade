@@ -336,6 +336,16 @@ kbd.gz-kbd {
   color: var(--gz-accent);
   font-size: 1.1rem;
 }
+.gz-btn-b {
+  min-width: 56px;
+  min-height: 56px;
+  border-radius: 50%;
+  background: rgba(255,46,196,.14);
+  border-color: var(--gz-magenta);
+  color: var(--gz-magenta);
+  font-size: 1rem;
+  align-self: flex-end;
+}
 
 /* ============================== HOMEPAGE ================================= */
 

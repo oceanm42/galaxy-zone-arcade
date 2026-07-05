@@ -167,7 +167,7 @@
 
   GZ.boot({
     slug: 'asteroid-blaster',
-    touchLayout: 'lr-ud-a',
+    touchLayout: 'lr-ud-ab',
     hud: ['score', 'lives', 'level'],
     controlsHelp: [
       ['←/→', 'Rotate'],

@@ -167,8 +167,13 @@
     config.init(g);
     applyPhase();
 
-    // ---- main loop: rAF render + fixed 60Hz update accumulator -----------
-    var acc = 0;
+    // ---- main loop: rAF render + sub-stepped update -----------------------
+    // Each frame advances the simulation by exactly the real elapsed time,
+    // split into sub-steps no larger than 1/60s. A pure fixed-60Hz
+    // accumulator left a fractional remainder each frame, which on 120Hz+
+    // displays meant every other frame rendered an unchanged world — visible
+    // judder on constant-velocity motion. Sub-stepping keeps physics stable
+    // (no step ever exceeds 1/60s) while rendering motion at full refresh.
     var lastT = null;
     var lastHud = { score: null, high: null, lives: null, level: null };
 
@@ -184,25 +189,24 @@
       handleMeta();
 
       if (session.phase === 'playing') {
-        acc += frameDt;
+        var remaining = frameDt;
         var first = true;
         var steps = 0;
         // Re-check phase every iteration: a game can call g.gameOver() mid-update,
-        // and a multi-step catch-up loop must stop immediately when that happens
+        // and a multi-step loop must stop immediately when that happens
         // (update() is only ever allowed to run while phase === 'playing').
-        while (session.phase === 'playing' && acc >= FIXED_DT && steps < 8) {
+        while (session.phase === 'playing' && remaining > 1e-6 && steps < 16) {
+          var step = remaining > FIXED_DT ? FIXED_DT : remaining;
           GZ.Input._beginStep(first);
-          config.update(g, FIXED_DT);
-          GZ.FX.update(FIXED_DT);
-          session.time += FIXED_DT;
-          acc -= FIXED_DT;
+          config.update(g, step);
+          GZ.FX.update(step);
+          session.time += step;
+          remaining -= step;
           first = false;
           steps++;
         }
-        if (session.phase !== 'playing') acc = 0; // drop any leftover accumulator on phase exit
       } else {
         GZ.Input._beginStep(true); // still rotate the snapshot so no stale press leaks in later
-        acc = 0;
       }
 
       ctx.save();

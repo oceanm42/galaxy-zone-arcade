@@ -169,11 +169,32 @@
   function launchFromOffset(g, ball) {
     var S = g.state;
     var rel = clamp(ball.stuckOffsetX / (S.paddle.width / 2), -1, 1);
-    var angle = -Math.PI / 2 + rel * (Math.PI * 0.36);
+    var angle = -Math.PI / 2 + rel * (Math.PI * 0.30);
     ball.dx = Math.sin(angle);
     ball.dy = -Math.abs(Math.cos(angle));
     ball.stuck = false;
     g.audio.play('bounce');
+  }
+
+  // Direction hygiene, enforced every frame: the ball must always keep at
+  // least 45% of its speed vertical (shallow balls crawl the field for ages
+  // — multiball splits and serve spreads could produce near-horizontal
+  // directions) and a hair of horizontal so it never locks dead-vertical.
+  var MIN_VERT = 0.45;
+  var MIN_HORIZ = 0.08;
+  function normalizeDir(ball) {
+    var len = Math.sqrt(ball.dx * ball.dx + ball.dy * ball.dy) || 1;
+    ball.dx /= len; ball.dy /= len;
+    if (Math.abs(ball.dy) < MIN_VERT) {
+      var sy = ball.dy < 0 ? -1 : (ball.dy > 0 ? 1 : (Math.random() < 0.5 ? -1 : 1));
+      var sx = ball.dx < 0 ? -1 : 1;
+      ball.dy = sy * MIN_VERT;
+      ball.dx = sx * Math.sqrt(1 - MIN_VERT * MIN_VERT);
+    } else if (Math.abs(ball.dx) < MIN_HORIZ) {
+      var sx2 = ball.dx < 0 ? -1 : (ball.dx > 0 ? 1 : (Math.random() < 0.5 ? -1 : 1));
+      ball.dx = sx2 * MIN_HORIZ;
+      ball.dy = (ball.dy < 0 ? -1 : 1) * Math.sqrt(1 - MIN_HORIZ * MIN_HORIZ);
+    }
   }
 
   function applyCapsule(g, letter) {
@@ -278,6 +299,7 @@
 
   function stepBall(g, ball, dt) {
     var S = g.state;
+    normalizeDir(ball);
     var speedScale = S.modal === 'S' ? SLOW_FACTOR : 1;
     var speed = ball.speed * speedScale;
     var x0 = ball.x, y0 = ball.y;

@@ -361,7 +361,7 @@
 
   GZ.boot({
     slug: 'vortex',
-    touchLayout: 'lr-a',
+    touchLayout: 'lr-ab',
     hud: ['score', 'lives', 'level'],
     controlsHelp: [['←/→ or A/D', 'Move around the rim'], ['SPACE', 'Fire'], ['SHIFT/X', 'Superzapper']],
     state: {},

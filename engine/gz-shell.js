@@ -70,12 +70,14 @@
     if (layout === 'dpad-a') {
       wrap.appendChild(buildDpad());
       wrap.appendChild(labeledButton('A', 'gz-btn-a', 'a'));
-    } else if (layout === 'lr-a') {
+    } else if (layout === 'lr-a' || layout === 'lr-ab') {
       wrap.appendChild(buildLR());
+      if (layout === 'lr-ab') wrap.appendChild(labeledButton('B', 'gz-btn-b', 'b'));
       wrap.appendChild(labeledButton('A', 'gz-btn-a', 'a'));
-    } else if (layout === 'lr-ud-a') {
+    } else if (layout === 'lr-ud-a' || layout === 'lr-ud-ab') {
       wrap.appendChild(buildLR());
       wrap.appendChild(buildUD());
+      if (layout === 'lr-ud-ab') wrap.appendChild(labeledButton('B', 'gz-btn-b', 'b'));
       wrap.appendChild(labeledButton('A', 'gz-btn-a', 'a'));
     } else if (layout === 'swipe') {
       wrap.appendChild(el('div', 'gz-touch-hint', 'SWIPE TO STEER'));
