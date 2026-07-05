@@ -1,13 +1,12 @@
-#!/usr/bin/env bash
-# start.sh — optional convenience server for Sal's Galaxy Zone Arcade.
-#
-# The whole site works by just double-clicking index.html (file://), but a
-# local server avoids browser file:// quirks (some browsers restrict
-# ResizeObserver/canvas behavior or CORS-style checks on local files) and
-# is handy for the game agents while iterating.
-set -euo pipefail
-cd "$(dirname "$0")"
+#!/bin/bash
+# Serve the whole Galaxy Zone franchise (all three locations) locally.
+# Needed to PLAY the March 2026 location (it uses ES modules); the other
+# two, and this landing page, also work straight from file://.
 PORT="${1:-8080}"
-echo "Sal's Galaxy Zone Arcade — serving http://localhost:${PORT}"
-echo "Press Ctrl+C to stop."
-python3 -m http.server "${PORT}"
+echo "  ╔══════════════════════════════════════════╗"
+echo "  ║   SAL'S GALAXY ZONE — THREE LOCATIONS    ║"
+echo "  ║   http://localhost:$PORT                   ║"
+echo "  ╚══════════════════════════════════════════╝"
+cd "$(dirname "$0")"
+(command -v open >/dev/null && open "http://localhost:$PORT") || (command -v xdg-open >/dev/null && xdg-open "http://localhost:$PORT")
+python3 -m http.server "$PORT"

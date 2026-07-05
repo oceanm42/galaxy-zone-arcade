@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retro Tennis — Sal's Galaxy Zone Arcade</title>
+  <link rel="stylesheet" href="../../css/game-common.css">
+  <link rel="stylesheet" href="../../css/crt-effects.css">
+</head>
+<body>
+  <div class="game-page">
+    <nav class="game-nav">
+      <a href="../../index.html" class="back-link">Back to Arcade</a>
+      <h1 class="game-title">Retro Tennis</h1>
+      <a href="how-i-did-it.html" class="back-link story-link">Sal's Story</a>
+    </nav>
+    <div class="game-container">
+      <div class="game-hud">
+        <div class="score-display" id="p1-score">0</div>
+        <div class="score-display" id="game-info">RETRO TENNIS</div>
+        <div class="score-display" id="p2-score">0</div>
+      </div>
+      <div class="game-frame crt">
+        <div class="power-led"></div>
+        <canvas id="game-canvas" width="800" height="600"></canvas>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

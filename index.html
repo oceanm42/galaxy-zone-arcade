@@ -3,242 +3,245 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sal's Galaxy Zone Arcade</title>
-  <meta name="description" content="16 classic arcade cabinets, rebuilt for the web. Est. 1978, remodeled 2026, Portland Oregon.">
+  <title>Sal's Galaxy Zone — Three Locations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/arcade.css">
   <style>
-    /* Homepage-only styles. Uses existing --gz-* tokens; nothing here should
-       leak into or duplicate css/arcade.css — this is the small delta the
-       shared system doesn't cover: the starfield canvas, the neon sign
-       letter-flicker, the player-card panel, and the coin-slot footer. */
-
-    #gz-starfield {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      display: block;
-      width: 100%;
-      height: 100%;
-      background: transparent;
+    :root {
+      --bg: #07070c;
+      --panel: #12121c;
+      --white: #eaf6ff;
+      --cyan: #00f0ff;
+      --magenta: #ff2ec4;
+      --lime: #39ff6a;
+      --yellow: #ffe600;
+      --violet: #a94dff;
+      --font: 'Press Start 2P', 'Courier New', monospace;
     }
-
-    .gz-home-header {
-      text-align: center;
-      padding: 2.5rem 1rem 1.5rem;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font);
+      min-height: 100vh;
+      overflow-x: hidden;
     }
-    .gz-sign {
-      font-family: var(--gz-font-display);
-      font-size: clamp(1.1rem, 4.4vw, 2.2rem);
-      letter-spacing: .06em;
-      color: var(--gz-cyan);
-      margin: 0 0 .75em;
+    #starfield { position: fixed; inset: 0; z-index: 0; }
+    .wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    header { text-align: center; margin-bottom: .75rem; }
+    .sign {
+      font-size: clamp(1.05rem, 4vw, 2rem);
+      color: var(--cyan);
+      text-shadow: 0 0 8px currentColor, 0 0 24px currentColor, 0 0 2px #fff;
       line-height: 1.6;
+      animation: hum 3.2s ease-in-out infinite;
     }
-    .gz-sign-letter {
-      display: inline-block;
-      opacity: 0;
-      text-shadow: 0 0 6px currentColor, 0 0 18px currentColor, 0 0 2px #fff;
-      animation: gz-neon-on .05s ease-in forwards;
-      animation-delay: calc(var(--gz-i) * 55ms + 200ms);
-    }
-    .gz-sign-letter.gz-flicker { animation: gz-neon-flicker .9s steps(1,end) forwards; animation-delay: calc(var(--gz-i) * 55ms + 200ms); }
-    @keyframes gz-neon-on {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-    @keyframes gz-neon-flicker {
-      0%   { opacity: 0; }
-      8%   { opacity: 1; }
-      14%  { opacity: .2; }
-      20%  { opacity: 1; }
-      28%  { opacity: .3; }
-      34%  { opacity: 1; }
-      100% { opacity: 1; }
-    }
-    .gz-home-subtitle {
-      font-size: .8rem;
-      opacity: .7;
-      letter-spacing: .04em;
+    @keyframes hum { 0%,100% { opacity: 1; } 50% { opacity: .88; } }
+    .tagline {
+      margin-top: 1.1rem;
+      font-size: clamp(.55rem, 1.8vw, .75rem);
+      color: var(--white);
+      opacity: .75;
+      line-height: 1.9;
     }
 
-    .gz-home-nav {
-      display: flex;
-      justify-content: center;
+    .street {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 1.6rem;
-      flex-wrap: wrap;
-      padding: 0 1rem 1.5rem;
-      font-family: var(--gz-font-display);
-      font-size: .7rem;
+      align-items: stretch;
     }
-    .gz-home-nav a { text-decoration: none; color: var(--gz-white); opacity: .85; }
-    .gz-home-nav a:hover, .gz-home-nav a:focus-visible { color: var(--gz-cyan); opacity: 1; text-decoration: underline; }
+    @media (max-width: 900px) { .street { grid-template-columns: 1fr; max-width: 460px; margin-left: auto; margin-right: auto; } }
 
-    .gz-card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    /* ---- Delivery crate (game 16) ---- */
-    .gz-crate-label {
-      position: absolute;
-      inset: 12% 8%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-family: var(--gz-font-display);
-      font-size: .55rem;
-      line-height: 1.7;
-      color: rgba(255,255,255,.85);
-      border: 2px dashed rgba(255,255,255,.35);
-      padding: .6rem;
+    .store {
+      display: block;
+      text-decoration: none;
+      color: var(--white);
+      background: var(--panel);
+      border: 1px solid rgba(234,246,255,.14);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform .18s ease, box-shadow .18s ease;
+      position: relative;
     }
-    .gz-crate-title {
-      position: absolute;
-      left: 0; right: 0; bottom: .6rem;
-      text-align: center;
-      font-family: var(--gz-font-display);
-      font-size: .6rem;
-      color: rgba(255,255,255,.6);
-      letter-spacing: .05em;
+    .store:hover, .store:focus-visible {
+      transform: translateY(-6px);
+      box-shadow: 0 0 0 1px var(--store-accent), 0 10px 44px -8px var(--store-accent);
+      outline: none;
     }
-
-    /* ---- Player card panel ---- */
-    .gz-player-panel {
-      max-width: 900px;
-      margin: 1rem auto 3rem;
-      padding: 0 1rem;
-    }
-    .gz-player-card {
-      background: var(--gz-panel);
-      border: 1px solid var(--gz-border);
-      border-radius: var(--gz-radius);
-      padding: 1.4rem 1.5rem;
-    }
-    .gz-player-title {
-      font-family: var(--gz-font-display);
-      font-size: .85rem;
-      color: var(--gz-accent);
-      margin-bottom: 1rem;
-    }
-    .gz-player-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .75rem;
-      margin-bottom: 1.2rem;
-    }
-    .gz-player-empty {
-      font-size: .85rem;
-      opacity: .7;
-    }
-    .gz-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .6rem;
-    }
-    .gz-badge {
-      font-family: var(--gz-font-display);
-      font-size: .6rem;
-      border: 1px solid var(--gz-border);
-      border-radius: 6px;
-      padding: .5rem .7rem;
-      opacity: .35;
-      background: rgba(234,246,255,.03);
-      cursor: default;
-    }
-    .gz-badge.gz-badge-lit {
-      opacity: 1;
-      border-color: var(--gz-accent);
-      color: var(--gz-accent);
-      box-shadow: 0 0 12px color-mix(in srgb, var(--gz-accent) 40%, transparent);
-    }
-
-    /* ---- Footer / coin slot ---- */
-    .gz-home-footer {
-      text-align: center;
-      padding: 2rem 1rem 3rem;
-      font-size: .8rem;
+    .awning {
+      height: 26px;
+      background: repeating-linear-gradient(90deg, var(--store-accent) 0 22px, #0a0a14 22px 44px);
       opacity: .85;
+      border-bottom: 1px solid rgba(234,246,255,.18);
     }
-    .gz-coin-row {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 1rem;
+    .marquee {
+      text-align: center;
+      padding: 1.05rem .75rem .9rem;
+      border-bottom: 1px solid rgba(234,246,255,.12);
+      background: linear-gradient(180deg, rgba(234,246,255,.05), transparent);
     }
-    .gz-coin-slot {
-      font-family: var(--gz-font-display);
-      font-size: .65rem;
-      background: var(--gz-panel);
-      border: 1px solid var(--gz-border);
-      border-radius: 999px;
-      padding: .6rem 1.1rem;
-      color: var(--gz-yellow);
-      cursor: pointer;
+    .marquee .era { font-size: .58rem; letter-spacing: .12em; color: var(--store-accent); text-shadow: 0 0 10px var(--store-accent); }
+    .marquee h2 { font-size: .95rem; margin-top: .6rem; line-height: 1.5; }
+    .door {
+      margin: 1.2rem auto 0;
+      width: 92px; height: 118px;
+      border: 2px solid var(--store-accent);
+      border-radius: 8px 8px 0 0;
+      position: relative;
+      box-shadow: 0 0 18px -4px var(--store-accent), inset 0 0 26px -8px var(--store-accent);
+      background:
+        radial-gradient(60px 40px at 50% 20%, rgba(234,246,255,.12), transparent 70%),
+        #0a0a14;
     }
-    .gz-coin-slot:hover { border-color: var(--gz-yellow); }
-    .gz-home-tip { font-size: .75rem; opacity: .6; margin: 0 0 1rem; }
-    .gz-home-links {
-      display: flex;
-      justify-content: center;
-      gap: 1.4rem;
-      flex-wrap: wrap;
-      font-family: var(--gz-font-display);
-      font-size: .65rem;
-      margin-bottom: 1.2rem;
+    .door::after {
+      content: 'OPEN';
+      position: absolute; top: 42%; left: 50%; transform: translate(-50%,-50%);
+      font-size: .5rem; color: var(--store-accent);
+      text-shadow: 0 0 8px var(--store-accent);
+      animation: hum 2.1s ease-in-out infinite;
     }
-    .gz-home-links a { text-decoration: none; }
-    .gz-home-links a:hover { text-decoration: underline; }
-    .gz-home-copyright { font-size: .7rem; opacity: .5; }
+    .plaque {
+      padding: 1.1rem 1.1rem 1.35rem;
+      font-size: .55rem;
+      line-height: 2.1;
+      color: rgba(234,246,255,.82);
+      text-align: center;
+    }
+    .plaque .model { color: var(--store-accent); }
+    .badge {
+      display: inline-block;
+      margin-top: .65rem;
+      font-size: .45rem; padding: .45em .7em;
+      border: 1px solid var(--yellow); border-radius: 6px;
+      color: var(--yellow); background: #07070c;
+      letter-spacing: .08em;
+      box-shadow: 0 0 10px rgba(255,230,0,.35);
+    }
+    .srv-note {
+      display: none;
+      margin-top: .6rem; font-size: .48rem; line-height: 1.9;
+      color: var(--yellow); opacity: .85;
+    }
+    body.is-file .srv-note.needs-server { display: block; }
 
+    footer { margin-top: 3.5rem; text-align: center; font-size: .52rem; line-height: 2.2; opacity: .7; }
+    footer a { color: var(--cyan); }
     @media (prefers-reduced-motion: reduce) {
-      .gz-sign-letter, .gz-sign-letter.gz-flicker { animation: none !important; opacity: 1 !important; }
+      .sign, .door::after { animation: none !important; }
+      .store { transition: none; }
     }
   </style>
 </head>
 <body>
-  <canvas id="gz-starfield" aria-hidden="true"></canvas>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header>
+      <h1 class="sign">SAL'S GALAXY ZONE</h1>
+      <p class="tagline">Three locations. One keeper of the high score.<br>Pick a door and step inside — every arcade still runs.</p>
+    </header>
 
-  <a class="gz-sr-only" href="#gz-main">Skip to main content</a>
+    <main class="street" aria-label="Arcade locations">
 
-  <header class="gz-home-header">
-    <h1 class="gz-sign" id="gz-sign" aria-label="Sal's Galaxy Zone Arcade"></h1>
-    <p class="gz-home-subtitle">Est. 1978 &middot; Remodeled 2026 &middot; Portland, Oregon</p>
-  </header>
+      <a class="store" href="arcades/2025-08/index.html" style="--store-accent: var(--lime)">
+        <div class="awning"></div>
+        <div class="marquee">
+          <div class="era">AUG 2025 &middot; LOCATION No. 1</div>
+          <h2>The Original</h2>
+        </div>
+        <div class="door"></div>
+        <div class="plaque">
+          15 cabinets &middot; one afternoon of vibe coding<br>
+          Built with <span class="model">Claude</span><br>
+          <span style="opacity:.65">(model lost to the register tape)</span>
+        </div>
+      </a>
 
-  <nav class="gz-home-nav" aria-label="Primary">
-    <a href="#gz-main">Games</a>
-    <a href="how-it-was-done.html">The Remodel</a>
-    <a href="about-sal.html">About Sal</a>
-  </nav>
+      <a class="store" href="arcades/2026-03/index.html" style="--store-accent: var(--magenta)">
+        <div class="awning"></div>
+        <div class="marquee">
+          <div class="era">MAR 2026 &middot; LOCATION No. 2</div>
+          <h2>The Second Location</h2>
+        </div>
+        <div class="door"></div>
+        <div class="plaque">
+          15 cabinets &middot; plus one locked in the back<br>
+          Built with <span class="model">Claude Opus 4.6</span>
+          <div class="srv-note needs-server">&#9888; This era used ES modules &mdash; run ./start.sh<br>and open localhost:8080 to play its games.</div>
+        </div>
+      </a>
 
-  <main id="gz-main">
-    <h2 class="gz-sr-only">Cabinets on the floor</h2>
-    <div class="gz-grid" id="gz-grid"></div>
+      <a class="store" href="arcades/2026-07/index.html" style="--store-accent: var(--violet)">
+        <div class="awning"></div>
+        <div class="marquee">
+          <div class="era">JUL 2026 &middot; LOCATION No. 3</div>
+          <h2>The Remodel</h2>
+          <span class="badge">&#9733; FLAGSHIP</span>
+        </div>
+        <div class="door"></div>
+        <div class="plaque">
+          16 cabinets &middot; one power grid &middot; a crew of robots<br>
+          Built with <span class="model">Claude Fable</span>
+        </div>
+      </a>
 
-    <section class="gz-player-panel" aria-labelledby="gz-player-title">
-      <div class="gz-player-card">
-        <h2 class="gz-player-title" id="gz-player-title">SAL'S PLAYER CARD</h2>
-        <div id="gz-player-body"></div>
-      </div>
-    </section>
-  </main>
+    </main>
 
-  <footer class="gz-home-footer">
-    <div class="gz-coin-row">
-      <button type="button" class="gz-coin-slot" id="gz-coin-slot">INSERT COIN</button>
-    </div>
-    <p class="gz-home-tip">Press <kbd class="gz-kbd">ESC</kbd> in any game to come back to the floor.</p>
-    <div class="gz-home-links">
-      <a href="how-it-was-done.html">The Remodel</a>
-      <a href="about-sal.html">About Sal</a>
-      <a href="https://github.com/oceanm42/galaxy-zone-arcade" target="_blank" rel="noopener">View on GitHub</a>
-    </div>
-    <p class="gz-home-copyright">&copy; 2026 Sal's Galaxy Zone Arcade &mdash; Built with stubbornness and robots.</p>
-  </footer>
+    <footer>
+      <p>Est. 1978, Portland &middot; digital since 2025 &middot; remodeled 2026</p>
+      <p>&copy; 2026 Sal 'Pixel' Martinez &middot; <a href="https://github.com/oceanm42/galaxy-zone-arcade">View on GitHub</a></p>
+    </footer>
+  </div>
 
-  <script src="js/games-manifest.js"></script>
-  <script src="engine/gz-audio.js"></script>
-  <script src="engine/gz-scores.js"></script>
-  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (location.protocol === 'file:') document.body.classList.add('is-file');
+
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var canvas = document.getElementById('starfield');
+      if (!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext('2d');
+      var w = 0, h = 0, stars = [], raf = null, visible = !document.hidden;
+
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+      function seed() {
+        stars = [];
+        var n = Math.max(50, Math.floor(w * h / 9000));
+        for (var i = 0; i < n; i++) stars.push({ x: Math.random() * w, y: Math.random() * h, z: Math.random() * .8 + .2, r: Math.random() * 1.3 + .3 });
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          ctx.globalAlpha = .2 + s.z * .6;
+          ctx.fillStyle = '#eaf6ff';
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      function tick() {
+        if (!visible) return;
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          s.y += s.z * .16;
+          if (s.y > h) { s.y = -2; s.x = Math.random() * w; }
+        }
+        draw();
+        raf = window.requestAnimationFrame(tick);
+      }
+      resize(); seed(); draw();
+      if (!reduce) raf = window.requestAnimationFrame(tick);
+      window.addEventListener('resize', function () { resize(); seed(); draw(); });
+      document.addEventListener('visibilitychange', function () {
+        visible = !document.hidden;
+        if (visible) { if (!reduce && !raf) raf = window.requestAnimationFrame(tick); }
+        else if (raf) { window.cancelAnimationFrame(raf); raf = null; }
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -1,9 +1,21 @@
-# Sal's Galaxy Zone Arcade — 2026 Remodel (galaxy3)
+# Sal's Galaxy Zone — The Franchise (galaxy3)
 
-Static, dependency-free retro arcade: 16 HTML5 canvas games on a shared engine,
-wrapped in the fiction of Sal "Pixel" Martinez (Portland arcade owner, 1978–1995,
-vibe-coded his arcade back in 2025, remodeled it in 2026). Complete rebuild of
-github.com/oceanm42/galaxy-zone-arcade, developed on branch `remodel-2026`.
+Root `index.html` is a landing page with THREE arcade "locations", each a
+complete, self-contained era of the site (never cross-link assets between them):
+
+- `arcades/2025-08/` — the Aug 2025 original (master branch snapshot; classic
+  scripts, works from file://). Museum piece — do not modify.
+- `arcades/2026-03/` — the Mar 2026 build (imported from ~/Projects/galaxy2,
+  Claude Opus 4.6 era). Uses ES MODULES, so its games only run via ./start.sh
+  (the landing shows a warning on file://). Museum piece — do not modify.
+- `arcades/2026-07/` — **the flagship 2026 Remodel** (Claude Fable era): 16
+  HTML5 canvas games on a shared engine, wrapped in the fiction of Sal "Pixel"
+  Martinez (Portland arcade owner, 1978–1995, vibe-coded his arcade back in
+  2025, remodeled 2026). This is the only location under active development.
+  Everything below refers to it.
+
+Complete rebuild of github.com/oceanm42/galaxy-zone-arcade, developed on
+branch `remodel-2026`.
 
 ## Ground rules
 
@@ -48,12 +60,12 @@ github.com/oceanm42/galaxy-zone-arcade, developed on branch `remodel-2026`.
 ## Verify changes
 
 ```bash
-node --check games/<slug>/game.js
+node --check arcades/2026-07/games/<slug>/game.js
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
   --disable-gpu --dump-dom --virtual-time-budget=3000 --enable-logging=stderr \
-  "file://$PWD/games/<slug>/index.html" > /tmp/qa.html 2>/tmp/qa-err.log
+  "file://$PWD/arcades/2026-07/games/<slug>/index.html" > /tmp/qa.html 2>/tmp/qa-err.log
 # expect: gz-marquee-title + "PRESS SPACE" in qa.html, no CONSOLE/Uncaught in the log
-grep -nE "document\.|window\.|localStorage|AudioContext|addEventListener|requestAnimationFrame|setTimeout|setInterval|console\." games/<slug>/game.js  # must be empty
+grep -nE "document\.|window\.|localStorage|AudioContext|addEventListener|requestAnimationFrame|setTimeout|setInterval|console\." arcades/2026-07/games/<slug>/game.js  # must be empty
 ```
 Gameplay logic can be exercised headlessly by driving `game.js` in Node with a
 stubbed `GZ` (capture the `GZ.boot` config, stub g/input/audio/fx/draw, call
