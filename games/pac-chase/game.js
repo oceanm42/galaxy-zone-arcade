@@ -507,38 +507,91 @@
     }
   }
 
-  function roundRectPath(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
+  function solidAt(S, r, c) {
+    if (r < 0 || r >= ROWS) return true;
+    if (c < 0 || c >= COLS) return r !== TUNNEL_ROW; // tunnel mouths stay open
+    return S.grid[r][c] === '#';
   }
 
-  function drawWallTile(ctx, x, y) {
-    var inset = 1.5, r = 4;
+  /**
+   * Walls render as one flat dark mass outlined by continuous neon lines
+   * traced along every wall/corridor boundary — never as per-tile blocks.
+   * The outline sits WALL_INSET inside the wall cells, which visually widens
+   * the corridors and gives the player clearance, and segments share exact
+   * endpoints with their neighbors so the lines read as unbroken pipes.
+   */
+  var WALL_INSET = 4.5;
+  function drawWalls(ctx, S) {
+    var d = WALL_INSET, r, c, x, y;
     ctx.save();
+    ctx.fillStyle = '#0b1030';
+    for (r = 0; r < ROWS; r++) {
+      for (c = 0; c < COLS; c++) {
+        if (S.grid[r][c] !== '#') continue;
+        // +0.5 bleed hides seams between adjacent fills
+        ctx.fillRect(OFFSET_X + c * TILE - 0.25, OFFSET_Y + r * TILE - 0.25, TILE + 0.5, TILE + 0.5);
+      }
+    }
+    ctx.beginPath();
+    for (r = 0; r < ROWS; r++) {
+      for (c = 0; c < COLS; c++) {
+        if (S.grid[r][c] !== '#') continue;
+        x = OFFSET_X + c * TILE; y = OFFSET_Y + r * TILE;
+        var top = !solidAt(S, r - 1, c), bottom = !solidAt(S, r + 1, c);
+        var left = !solidAt(S, r, c - 1), right = !solidAt(S, r, c + 1);
+        if (top) {
+          ctx.moveTo(left ? x + d : x, y + d);
+          ctx.lineTo(right ? x + TILE - d : x + TILE, y + d);
+        }
+        if (bottom) {
+          ctx.moveTo(left ? x + d : x, y + TILE - d);
+          ctx.lineTo(right ? x + TILE - d : x + TILE, y + TILE - d);
+        }
+        if (left) {
+          ctx.moveTo(x + d, top ? y + d : y);
+          ctx.lineTo(x + d, bottom ? y + TILE - d : y + TILE);
+        }
+        if (right) {
+          ctx.moveTo(x + TILE - d, top ? y + d : y);
+          ctx.lineTo(x + TILE - d, bottom ? y + TILE - d : y + TILE);
+        }
+        // Inner corners of L-shaped turns: both orthogonal neighbors are
+        // wall but the diagonal is corridor — wrap the corner with a small
+        // quarter-arc so neighboring cells' segments connect.
+        if (!top && !left && !solidAt(S, r - 1, c - 1)) {
+          ctx.moveTo(x + d, y);
+          ctx.arc(x, y, d, 0, Math.PI / 2, false);
+        }
+        if (!top && !right && !solidAt(S, r - 1, c + 1)) {
+          ctx.moveTo(x + TILE - d, y);
+          ctx.arc(x + TILE, y, d, Math.PI, Math.PI / 2, true);
+        }
+        if (!bottom && !left && !solidAt(S, r + 1, c - 1)) {
+          ctx.moveTo(x, y + TILE - d);
+          ctx.arc(x, y + TILE, d, -Math.PI / 2, 0, false);
+        }
+        if (!bottom && !right && !solidAt(S, r + 1, c + 1)) {
+          ctx.moveTo(x + TILE, y + TILE - d);
+          ctx.arc(x + TILE, y + TILE, d, -Math.PI / 2, Math.PI, true);
+        }
+      }
+    }
+    ctx.strokeStyle = '#4d6bff';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
     ctx.shadowColor = '#3355ff';
-    ctx.shadowBlur = 6;
-    ctx.fillStyle = '#1c2fbf';
-    roundRectPath(ctx, x + inset, y + inset, TILE - inset * 2, TILE - inset * 2, r);
-    ctx.fill();
-    ctx.strokeStyle = '#7d97ff';
-    ctx.lineWidth = 1.2;
+    ctx.shadowBlur = 7;
     ctx.stroke();
     ctx.restore();
   }
 
   function drawMaze(ctx, S) {
+    drawWalls(ctx, S);
     for (var r = 0; r < ROWS; r++) {
       for (var c = 0; c < COLS; c++) {
         var cell = S.grid[r][c];
         var x = OFFSET_X + c * TILE, y = OFFSET_Y + r * TILE;
-        if (cell === '#') {
-          drawWallTile(ctx, x, y);
-        } else if (cell === 'D') {
+        if (cell === 'D') {
           ctx.fillStyle = '#ff8ad1';
           ctx.fillRect(x + 2, y + TILE / 2 - 1.5, TILE - 4, 3);
         } else if (cell === '.') {
