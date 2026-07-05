@@ -1,12 +1,14 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Road Hopper — A Frogger-style road-crossing arcade game
  * Navigate your frog from the bottom to the top, dodging traffic and riding logs.
  */
 
-import GameEngine from '../../js/lib/engine.js';
-import AchievementManager from '../../js/lib/achievements.js';
-import { clamp, lerp, randomRange, randomInt, randomChoice, randomChance } from '../../js/lib/utils.js';
-import { drawNeonText } from '../../js/lib/sprites.js';
+
+
+
+
 
 // ── Constants ────────────────────────────────────────────────
 const W = 800;
@@ -1027,3 +1029,5 @@ class RoadHopper extends GameEngine {
 
 // ── Instantiate ─────────────────────────────────────────────
 const game = new RoadHopper();
+
+})();

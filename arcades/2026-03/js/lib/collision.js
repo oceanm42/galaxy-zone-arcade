@@ -1,3 +1,5 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * 2D collision detection — pure functions, no allocations on miss.
  * All spatial params use top-left origin (x, y) with positive-right, positive-down axes.
@@ -9,7 +11,7 @@
  * @param {{x:number,y:number,w:number,h:number}} b
  * @returns {{hit:true, overlapX:number, overlapY:number}|null}
  */
-export function rectVsRect(a, b) {
+function rectVsRect(a, b) {
   const dx = (a.x + a.w * 0.5) - (b.x + b.w * 0.5);
   const halfW = (a.w + b.w) * 0.5;
   const ox = halfW - (dx < 0 ? -dx : dx);
@@ -33,7 +35,7 @@ export function rectVsRect(a, b) {
  * @param {{x:number,y:number,r:number}} b
  * @returns {{hit:true, overlapX:number, overlapY:number, dist:number}|null}
  */
-export function circleVsCircle(a, b) {
+function circleVsCircle(a, b) {
   const dx = a.x - b.x;
   const dy = a.y - b.y;
   const distSq = dx * dx + dy * dy;
@@ -62,7 +64,7 @@ export function circleVsCircle(a, b) {
  * @param {{x:number,y:number,w:number,h:number}} rect
  * @returns {boolean}
  */
-export function pointInRect(px, py, rect) {
+function pointInRect(px, py, rect) {
   return px >= rect.x && px < rect.x + rect.w &&
          py >= rect.y && py < rect.y + rect.h;
 }
@@ -74,7 +76,7 @@ export function pointInRect(px, py, rect) {
  * @param {{x:number,y:number,r:number}} circle
  * @returns {boolean}
  */
-export function pointInCircle(px, py, circle) {
+function pointInCircle(px, py, circle) {
   const dx = px - circle.x;
   const dy = py - circle.y;
   return dx * dx + dy * dy < circle.r * circle.r;
@@ -87,7 +89,7 @@ export function pointInCircle(px, py, circle) {
  * @param {{x:number,y:number,w:number,h:number}} rect
  * @returns {{hit:true, overlapX:number, overlapY:number, contactX:number, contactY:number}|null}
  */
-export function circleVsRect(circle, rect) {
+function circleVsRect(circle, rect) {
   // Clamp circle centre to rect to find nearest point
   const rx2 = rect.x + rect.w;
   const ry2 = rect.y + rect.h;
@@ -143,7 +145,7 @@ export function circleVsRect(circle, rect) {
  * @param {{x:number,y:number,w:number,h:number}} rect
  * @returns {{hit:true, contactX:number, contactY:number, normalX:number, normalY:number, t:number}|null}
  */
-export function lineVsRect(x1, y1, x2, y2, rect) {
+function lineVsRect(x1, y1, x2, y2, rect) {
   const dx = x2 - x1;
   const dy = y2 - y1;
 
@@ -195,7 +197,7 @@ export function lineVsRect(x1, y1, x2, y2, rect) {
  * Segments: (x1,y1)-(x2,y2) and (x3,y3)-(x4,y4).
  * @returns {{x:number, y:number, t:number, u:number}|null}
  */
-export function lineVsLine(x1, y1, x2, y2, x3, y3, x4, y4) {
+function lineVsLine(x1, y1, x2, y2, x3, y3, x4, y4) {
   const dx1 = x2 - x1;
   const dy1 = y2 - y1;
   const dx2 = x4 - x3;
@@ -225,8 +227,11 @@ export function lineVsLine(x1, y1, x2, y2, x3, y3, x4, y4) {
  * @param {number} range
  * @returns {boolean}
  */
-export function withinRange(a, b, range) {
+function withinRange(a, b, range) {
   const dx = a.x - b.x;
   const dy = a.y - b.y;
   return dx * dx + dy * dy <= range * range;
 }
+
+Object.assign(window, { rectVsRect, circleVsCircle, pointInRect, pointInCircle, circleVsRect, lineVsRect, lineVsLine, withinRange });
+})();

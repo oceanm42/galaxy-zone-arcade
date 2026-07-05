@@ -1,9 +1,11 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Asteroid Blaster — Asteroids-style vector shooter for Galaxy Zone Arcade.
  * Extends the shared GameEngine with full asteroid mechanics, UFOs, and hyperspace.
  */
-import GameEngine from '../../js/lib/engine.js';
-import AchievementManager from '../../js/lib/achievements.js';
+
+
 
 // ── Constants ────────────────────────────────────────────────
 const W = 800, H = 600;
@@ -833,3 +835,5 @@ class AsteroidBlaster extends GameEngine {
 // ── Boot ─────────────────────────────────────────────────────
 const game = new AsteroidBlaster('game-canvas');
 game.start();
+
+})();

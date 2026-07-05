@@ -1,3 +1,5 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Pixel-art sprite renderer for canvas arcade games.
  *
@@ -226,7 +228,7 @@ class SpriteRenderer {
  * @param {string} color      - CSS color
  * @param {number} [glowSize=10] - outer glow radius
  */
-export function drawNeonText(ctx, text, x, y, fontSize, color, glowSize = 10) {
+function drawNeonText(ctx, text, x, y, fontSize, color, glowSize = 10) {
   ctx.save();
   ctx.font = `bold ${fontSize}px monospace`;
   ctx.textAlign = 'center';
@@ -264,7 +266,7 @@ function _makeSheet(arts, palette) {
   return { frames: arts.map(a => _make(a, palette)) };
 }
 
-export const SPRITES = {
+const SPRITES = {
   // 8x8 red heart (for lives display)
   heart: _make(
     `
@@ -477,4 +479,6 @@ export const SPRITES = {
 // Default export
 // ---------------------------------------------------------------------------
 
-export default SpriteRenderer;
+
+Object.assign(window, { SpriteRenderer, drawNeonText, SPRITES });
+})();

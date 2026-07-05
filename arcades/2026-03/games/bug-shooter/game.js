@@ -1,9 +1,11 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Bug Shooter — Centipede-style arcade game for Galaxy Zone Arcade.
  * Extends the shared GameEngine with full centipede mechanics.
  */
-import GameEngine from '../../js/lib/engine.js';
-import AchievementManager from '../../js/lib/achievements.js';
+
+
 
 // ── Constants ────────────────────────────────────────────────
 const W = 800, H = 600;
@@ -841,3 +843,5 @@ const game = new BugShooter('game-canvas', {
   background: '#0a0a14',
 });
 game.start();
+
+})();

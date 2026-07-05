@@ -1,10 +1,12 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Galaxy Raiders — Galaga-style fixed shooter for Galaxy Zone Arcade.
  * Extends the shared GameEngine with formation aliens, dive-bombing,
  * tractor beam capture, dual ships, and challenge stages.
  */
-import GameEngine from '../../js/lib/engine.js';
-import AchievementManager from '../../js/lib/achievements.js';
+
+
 
 // ── Constants ────────────────────────────────────────────────
 const W = 800, H = 600;
@@ -953,3 +955,5 @@ class GalaxyRaiders extends GameEngine {
 // ── Bootstrap ────────────────────────────────────────────────
 const game = new GalaxyRaiders();
 game.start();
+
+})();

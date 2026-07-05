@@ -1,3 +1,5 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Unified input handling for arcade games.
  * Supports keyboard, touch (virtual D-pad + buttons), and gamepad.
@@ -41,7 +43,7 @@ const STICK_THRESHOLD = 0.4;
 
 const GAME_KEYS = new Set(Object.keys(DEFAULT_KEY_MAP));
 
-export default class InputManager {
+class InputManager {
   /**
    * @param {EventTarget} [target=document] — element to listen for keyboard events on
    */
@@ -408,3 +410,6 @@ export default class InputManager {
     this._touchIds.clear();
   }
 }
+
+Object.assign(window, { InputManager });
+})();

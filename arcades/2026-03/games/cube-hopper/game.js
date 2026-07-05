@@ -1,10 +1,12 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Cube Hopper — Q*bert-style isometric hopping arcade game
  * Built on the Galaxy Zone shared engine.
  */
 
-import GameEngine from '../../js/lib/engine.js';
-import AchievementManager from '../../js/lib/achievements.js';
+
+
 
 // ── Constants ─────────────────────────────────────────────────
 const W = 800, H = 600;
@@ -1043,3 +1045,5 @@ function hexToRGB(hex) {
 // ── Bootstrap ─────────────────────────────────────────────────
 const game = new CubeHopper();
 game.start();
+
+})();

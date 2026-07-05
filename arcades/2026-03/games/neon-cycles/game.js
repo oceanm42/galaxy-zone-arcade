@@ -1,9 +1,11 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Neon Cycles — Tron-style light cycle arcade game
  * Extends the shared GameEngine from Galaxy Zone Arcade.
  */
-import GameEngine from '../../js/lib/engine.js';
-import AchievementManager from '../../js/lib/achievements.js';
+
+
 
 // ── Constants ────────────────────────────────────────────────
 const W = 800, H = 600;
@@ -843,3 +845,5 @@ class NeonCycles extends GameEngine {
 const game = new NeonCycles('game-canvas', {
   width: W, height: H, background: '#000a12',
 });
+
+})();

@@ -1,10 +1,12 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Pac-Chase — Pac-Man-style maze chase arcade game
  * Extends the shared GameEngine from Galaxy Zone Arcade.
  */
 
-import GameEngine from '../../js/lib/engine.js';
-import AchievementManager from '../../js/lib/achievements.js';
+
+
 
 // ── Constants ────────────────────────────────────────────────
 
@@ -1020,3 +1022,5 @@ class PacChase extends GameEngine {
 // ── Bootstrap ────────────────────────────────────────────────
 
 const game = new PacChase();
+
+})();

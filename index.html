@@ -121,13 +121,6 @@
       letter-spacing: .08em;
       box-shadow: 0 0 10px rgba(255,230,0,.35);
     }
-    .srv-note {
-      display: none;
-      margin-top: .6rem; font-size: .48rem; line-height: 1.9;
-      color: var(--yellow); opacity: .85;
-    }
-    body.is-file .srv-note.needs-server { display: block; }
-
     footer { margin-top: 3.5rem; text-align: center; font-size: .52rem; line-height: 2.2; opacity: .7; }
     footer a { color: var(--cyan); }
     @media (prefers-reduced-motion: reduce) {
@@ -170,7 +163,6 @@
         <div class="plaque">
           15 cabinets &middot; plus one locked in the back<br>
           Built with <span class="model">Claude Opus 4.6</span>
-          <div class="srv-note needs-server">&#9888; This era used ES modules &mdash; run ./start.sh<br>and open localhost:8080 to play its games.</div>
         </div>
       </a>
 
@@ -199,8 +191,6 @@
   <script>
     (function () {
       'use strict';
-      if (location.protocol === 'file:') document.body.classList.add('is-file');
-
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var canvas = document.getElementById('starfield');
       if (!canvas || !canvas.getContext) return;

@@ -1,9 +1,11 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * City Defense — Missile Command-style arcade game
  * Defend 6 cities from incoming missiles using 3 counter-missile bases.
  */
-import GameEngine from '../../js/lib/engine.js';
-import AchievementManager from '../../js/lib/achievements.js';
+
+
 
 const W = 800, H = 600, GROUND_Y = 560, TAU = Math.PI * 2;
 const rand = (lo, hi) => Math.random() * (hi - lo) + lo;
@@ -533,3 +535,5 @@ class CityDefenseGame extends GameEngine {
 
 const game = new CityDefenseGame();
 game.start();
+
+})();

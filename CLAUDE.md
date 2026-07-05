@@ -6,8 +6,10 @@ complete, self-contained era of the site (never cross-link assets between them):
 - `arcades/2025-08/` — the Aug 2025 original (master branch snapshot; classic
   scripts, works from file://). Museum piece — do not modify.
 - `arcades/2026-03/` — the Mar 2026 build (imported from ~/Projects/galaxy2,
-  Claude Opus 4.6 era). Uses ES MODULES, so its games only run via ./start.sh
-  (the landing shows a warning on file://). Museum piece — do not modify.
+  Claude Opus 4.6 era). Originally ES modules; this copy was mechanically
+  converted to classic scripts (IIFE-wrapped, lib exports on window, ordered
+  script tags) so it runs from file:// — the untouched original stays in
+  ~/Projects/galaxy2. Otherwise a museum piece — do not modify gameplay.
 - `arcades/2026-07/` — **the flagship 2026 Remodel** (Claude Fable era): 16
   HTML5 canvas games on a shared engine, wrapped in the fiction of Sal "Pixel"
   Martinez (Portland arcade owner, 1978–1995, vibe-coded his arcade back in

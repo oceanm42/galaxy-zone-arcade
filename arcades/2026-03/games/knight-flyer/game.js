@@ -1,10 +1,12 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Knight Flyer — Joust-style flying combat arcade game
  * Built on the Galaxy Zone shared engine.
  */
 
-import GameEngine from '../../js/lib/engine.js';
-import AchievementManager from '../../js/lib/achievements.js';
+
+
 
 // ── Constants ────────────────────────────────────────────────
 const W = 800, H = 600;
@@ -1003,3 +1005,5 @@ const game = new KnightFlyer('game-canvas', {
   background: '#0a0812',
 });
 game.start();
+
+})();

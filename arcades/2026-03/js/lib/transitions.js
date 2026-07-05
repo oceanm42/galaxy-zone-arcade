@@ -1,5 +1,7 @@
+(function () { /* de-moduled */
+'use strict';
 // ── Scene Transition Effects ────────────────────────────────
-import { easeInOutCubic, clamp } from './utils.js';
+
 
 // ── Individual transition renderers ─────────────────────────
 
@@ -119,7 +121,7 @@ const TYPES = {
 
 // ── TransitionManager ───────────────────────────────────────
 
-export default class TransitionManager {
+class TransitionManager {
   #type = null;
   #renderFn = null;
   #duration = 0;
@@ -222,3 +224,6 @@ export default class TransitionManager {
     this.#renderFn = null;
   }
 }
+
+Object.assign(window, { TransitionManager });
+})();

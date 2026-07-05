@@ -1,14 +1,16 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Robotron — Robotron: 2084-style twin-stick shooter
  * The secret 16th game. Sal's cursed cabinet — finally rebuilt in digital form.
  * Built on the Galaxy Zone shared engine.
  */
 
-import GameEngine from '../../js/lib/engine.js';
-import { drawNeonText } from '../../js/lib/sprites.js';
-import AchievementManager from '../../js/lib/achievements.js';
-import { circleVsCircle } from '../../js/lib/collision.js';
-import { clamp, randomRange, randomInt, randomChoice, vec2Normalize, vec2Dist } from '../../js/lib/utils.js';
+
+
+
+
+
 
 // ── Constants ────────────────────────────────────────────────
 
@@ -844,3 +846,5 @@ const game = new Robotron('game-canvas', {
   width: W, height: H, background: '#000',
 });
 game.start();
+
+})();

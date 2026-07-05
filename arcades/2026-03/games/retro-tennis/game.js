@@ -1,12 +1,14 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Retro Tennis — A Pong-inspired arcade tennis game
  * Enhanced with spin mechanics, particle effects, and AI difficulty scaling.
  */
 
-import GameEngine from '../../js/lib/engine.js';
-import AchievementManager from '../../js/lib/achievements.js';
-import { clamp, lerp, randomRange, randomChoice } from '../../js/lib/utils.js';
-import { drawNeonText } from '../../js/lib/sprites.js';
+
+
+
+
 
 // ── Constants ────────────────────────────────────────────────
 
@@ -838,3 +840,5 @@ game.input.setKeyMap({
   Enter: 'START',
   Escape: 'PAUSE',
 }, false);
+
+})();

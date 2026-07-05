@@ -1,9 +1,11 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Tunnel Hero — A Dig Dug-style digging/inflating arcade game.
  * Dig through underground dirt, inflate enemies until they pop!
  */
-import GameEngine from '../../js/lib/engine.js';
-import AchievementManager from '../../js/lib/achievements.js';
+
+
 
 // ── Constants ────────────────────────────────────────────────
 const COLS = 20, ROWS = 14, CELL = 40, SKY_H = 40;
@@ -711,3 +713,5 @@ class TunnelHeroGame extends GameEngine {
 // ── Boot ─────────────────────────────────────────────────────
 const game = new TunnelHeroGame();
 game.start();
+
+})();

@@ -1,9 +1,11 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Barrel Jump — Donkey Kong-style platform arcade game
  * Climb platforms, dodge barrels, rescue the captive!
  */
-import GameEngine from '../../js/lib/engine.js';
-import AchievementManager from '../../js/lib/achievements.js';
+
+
 
 // ── Constants ────────────────────────────────────────────────
 const W = 800, H = 600;
@@ -771,3 +773,5 @@ class BarrelJumpGame extends GameEngine {
 // ── Boot ─────────────────────────────────────────────────────
 const game = new BarrelJumpGame('game-canvas', { width: W, height: H, background: C.bg });
 game.start();
+
+})();

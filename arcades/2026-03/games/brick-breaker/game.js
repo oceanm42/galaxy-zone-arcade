@@ -1,10 +1,12 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Brick Breaker — Arkanoid-style arcade game
  * Extends the shared GameEngine from Galaxy Zone Arcade.
  */
 
-import GameEngine from '../../js/lib/engine.js';
-import AchievementManager from '../../js/lib/achievements.js';
+
+
 
 // ── Constants ────────────────────────────────────────────────
 
@@ -911,3 +913,5 @@ const game = new BrickBreaker('game-canvas', {
 });
 
 game.start();
+
+})();

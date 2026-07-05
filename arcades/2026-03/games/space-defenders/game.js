@@ -1,11 +1,13 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Space Defenders — Space Invaders-style arcade shooter
  * Built on the Galaxy Zone shared engine.
  */
 
-import GameEngine from '../../js/lib/engine.js';
-import SpriteRenderer, { drawNeonText } from '../../js/lib/sprites.js';
-import AchievementManager from '../../js/lib/achievements.js';
+
+
+
 
 // ── Constants ────────────────────────────────────────────────
 
@@ -812,3 +814,5 @@ const game = new SpaceDefenders('game-canvas', {
   background: '#000',
 });
 game.start();
+
+})();

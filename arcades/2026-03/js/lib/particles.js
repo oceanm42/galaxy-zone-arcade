@@ -1,3 +1,5 @@
+(function () { /* de-moduled */
+'use strict';
 // ── Particle System ─────────────────────────────────────────
 // Object-pooled 2D canvas particle system for arcade games.
 
@@ -89,7 +91,7 @@ class Particle {
 
 // ── Preset Configurations ──────────────────────────────────
 
-export const PARTICLE_PRESETS = {
+const PARTICLE_PRESETS = {
 
   explosion: {
     count: 30,
@@ -269,7 +271,7 @@ function drawStar(ctx, cx, cy, size, rotation) {
 
 // ── ParticleSystem ─────────────────────────────────────────
 
-export default class ParticleSystem {
+class ParticleSystem {
 
   /**
    * @param {number} maxParticles — maximum particle count (pre-allocated pool)
@@ -440,3 +442,6 @@ export default class ParticleSystem {
     ctx.fillText(p.text, p.x, p.y);
   }
 }
+
+Object.assign(window, { ParticleSystem, PARTICLE_PRESETS });
+})();

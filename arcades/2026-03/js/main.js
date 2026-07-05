@@ -1,10 +1,12 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Sal's Galaxy Zone Arcade — Homepage JavaScript
  * ES Module — starfield, card effects, secret game, mini-animations
  */
 
-import AudioManager from './lib/audio.js';
-import AchievementManager from './lib/achievements.js';
+
+
 
 const STORAGE_PREFIX = 'galaxy-arcade-achievements-';
 const SECRET_KEY = 'galaxy-arcade-secret-unlocked';
@@ -435,3 +437,5 @@ document.addEventListener('DOMContentLoaded', () => {
   new SecretGameManager();
   initCoinSlot();
 });
+
+})();

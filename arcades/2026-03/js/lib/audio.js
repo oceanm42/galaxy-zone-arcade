@@ -1,3 +1,5 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Web Audio API sound system for arcade games.
  * All sounds are synthesized procedurally — no audio file dependencies.
@@ -610,4 +612,6 @@ class AudioManager {
   }
 }
 
-export default AudioManager;
+
+Object.assign(window, { AudioManager });
+})();

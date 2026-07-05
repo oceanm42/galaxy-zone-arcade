@@ -23,13 +23,10 @@ still running.
 
 ## Run it
 
-Open `index.html` — the landing page and Locations No. 1 and No. 3 work
-straight from the file system. To play **Location No. 2** (it was built in the
-ES-modules era), serve the folder instead:
-
-```bash
-./start.sh          # http://localhost:8080
-```
+Open `index.html` — everything works straight from the file system, all three
+locations. (Location No. 2 was built in the ES-modules era; its copy here was
+converted to classic scripts so it runs from `file://` like the others.)
+Prefer a local server? `./start.sh` serves it all on http://localhost:8080.
 
 ## What's in each arcade
 

@@ -1,14 +1,16 @@
+(function () { /* de-moduled */
+'use strict';
 /** Base GameEngine — game loop, state machine, scaling, HUD, lifecycle hooks. */
-import InputManager from './input.js';
-import AudioManager from './audio.js';
-import ParticleSystem from './particles.js';
-import ScreenEffects from './screen-effects.js';
+
+
+
+
 
 const STATES = ['init', 'menu', 'playing', 'paused', 'gameover', 'transition'];
 const FPS_SAMPLES = 60;
 const LS_PREFIX = 'galaxy_arcade_';
 
-export default class GameEngine {
+class GameEngine {
   constructor(canvasId, options = {}) {
     const { width = 800, height = 600, background = '#000', showFPS = false, maxDT = 1 / 30 } = options;
 
@@ -393,3 +395,6 @@ export default class GameEngine {
     document.removeEventListener('visibilitychange', this._boundVis);
   }
 }
+
+Object.assign(window, { GameEngine });
+})();

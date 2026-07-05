@@ -1,10 +1,12 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Star Guardian — Defender-style side-scrolling shooter
  * Built on the Galaxy Zone shared engine.
  */
 
-import GameEngine from '../../js/lib/engine.js';
-import AchievementManager from '../../js/lib/achievements.js';
+
+
 
 // ── Constants ────────────────────────────────────────────────
 
@@ -1440,3 +1442,5 @@ const game = new StarGuardian('game-canvas', {
   width: W, height: H, background: '#000',
 });
 game.start();
+
+})();

@@ -1,3 +1,5 @@
+(function () { /* de-moduled */
+'use strict';
 // Achievement system for Galaxy Arcade
 // ES Module — default export: AchievementManager
 
@@ -93,7 +95,7 @@ const CROSS_GAME_DEFS = [
 
 // ── AchievementManager class ────────────────────────────────────────────────
 
-export default class AchievementManager {
+class AchievementManager {
   #gameId;
   #definitions = [];
   #storageKey;
@@ -221,3 +223,6 @@ export default class AchievementManager {
     }
   }
 }
+
+Object.assign(window, { AchievementManager });
+})();

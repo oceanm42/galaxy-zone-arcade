@@ -1,9 +1,11 @@
+(function () { /* de-moduled */
+'use strict';
 /**
  * Screen effects manager for canvas arcade games.
  * Handles shake, flash, slow motion, freeze frame, CRT, and chromatic aberration.
  */
 
-export default class ScreenEffects {
+class ScreenEffects {
   constructor(canvas) {
     this.canvas = canvas;
     this.width = canvas.width;
@@ -365,3 +367,6 @@ export default class ScreenEffects {
     this.slowMo(0.2, 0.8, 0.02, 0.3);
   }
 }
+
+Object.assign(window, { ScreenEffects });
+})();
