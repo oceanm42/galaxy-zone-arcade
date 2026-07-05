@@ -216,7 +216,7 @@
           var killed = 0;
           for (var li = S.landers.length - 1; li >= 0; li--) {
             if (screenVisible(S, S.landers[li].x, 40)) {
-              detachLanderHumanoid(S.landers[li], true);
+              detachLanderHumanoid(S.landers[li]);
               g.fx.burst(toScreenX(S.landers[li].x, S.camera), S.landers[li].y, { color: '#00f0ff', count: 14, speed: 160, life: 0.5, size: 3 });
               g.addScore(150);
               S.landers.splice(li, 1); killed++;
@@ -416,7 +416,7 @@
         for (var li2 = S.landers.length - 1; li2 >= 0 && !consumed; li2--) {
           var ld = S.landers[li2];
           if (wdist(laser.x, laser.y, ld.x, ld.y) < LANDER_RADIUS) {
-            detachLanderHumanoid(ld, false);
+            detachLanderHumanoid(ld);
             g.addScore(150);
             g.fx.text(toScreenX(ld.x, S.camera), ld.y, '+150', { color: '#ffe600', size: 10 });
             g.fx.burst(toScreenX(ld.x, S.camera), ld.y, { color: '#00f0ff', count: 14, speed: 150, life: 0.5, size: 3 });
@@ -750,7 +750,7 @@
     }
   });
 
-  function detachLanderHumanoid(l, killedByBomb) {
+  function detachLanderHumanoid(l) {
     if (l.carrying) {
       l.carrying.state = 'falling';
       l.carrying.vy = 0;

@@ -16,35 +16,81 @@
 
   // ---- geometry -------------------------------------------------------
   var ROWS = 6; // girder rows, 0 = bottom floor, 5 = top (captive) platform
-  var GIRDERS = [
+  // Slopes alternate downhill direction so barrels zigzag: they roll down a
+  // girder, fall off its low end onto the next one, and roll back the other
+  // way — top (5) is flat, 4 slopes down-left, 3 down-right, 2 down-left,
+  // 1 down-right, floor (0) flat. (y grows downward; downhill = larger y.)
+  var BASE_GIRDERS = [
     { y0: 560, y1: 560 }, // 0: ground floor, flat
-    { y0: 495, y1: 445 }, // 1
-    { y0: 355, y1: 405 }, // 2
-    { y0: 295, y1: 245 }, // 3
-    { y0: 155, y1: 205 }, // 4
+    { y0: 445, y1: 495 }, // 1: down to the right
+    { y0: 405, y1: 355 }, // 2: down to the left
+    { y0: 245, y1: 295 }, // 3: down to the right
+    { y0: 205, y1: 155 }, // 4: down to the left
     { y0: 110, y1: 110 }  // 5: top platform, flat (captive stands here)
   ];
-  // Ladders: each connects girder `gap` (lower) to girder `gap+1` (upper) at
-  // a fixed x. `broken` ladders only climb 60% of the way — a dead end that
-  // forces you back down.
-  var LADDERS = [
-    { gap: 0, x: 620, broken: false },
-    { gap: 0, x: 180, broken: true },
-    { gap: 1, x: 160, broken: false },
-    { gap: 1, x: 600, broken: false },
-    { gap: 2, x: 640, broken: true },
-    { gap: 2, x: 220, broken: false },
-    { gap: 3, x: 180, broken: false },
-    { gap: 3, x: 560, broken: false },
-    { gap: 4, x: 400, broken: false }
+  function mirrorGirders(gs) { return gs.map(function (g) { return { y0: g.y1, y1: g.y0 }; }); }
+
+  // Stage layouts cycle with the level: classic, its mirror image, and a
+  // center-heavy gauntlet. Each defines ladders (gap = lower girder index,
+  // broken = climbs only 60% up) and hammer spots.
+  var LAYOUTS = [
+    {
+      mirror: false,
+      ladders: [
+        { gap: 0, x: 620, broken: false }, { gap: 0, x: 180, broken: true },
+        { gap: 1, x: 160, broken: false }, { gap: 1, x: 600, broken: false },
+        { gap: 2, x: 640, broken: true }, { gap: 2, x: 220, broken: false },
+        { gap: 3, x: 180, broken: false }, { gap: 3, x: 560, broken: false },
+        { gap: 4, x: 400, broken: false }
+      ],
+      hammers: [{ row: 2, x: 500 }, { row: 4, x: 300 }]
+    },
+    {
+      mirror: true,
+      ladders: [
+        { gap: 0, x: 180, broken: false }, { gap: 0, x: 620, broken: true },
+        { gap: 1, x: 640, broken: false }, { gap: 1, x: 200, broken: false },
+        { gap: 2, x: 160, broken: true }, { gap: 2, x: 580, broken: false },
+        { gap: 3, x: 620, broken: false }, { gap: 3, x: 240, broken: false },
+        { gap: 4, x: 400, broken: false }
+      ],
+      hammers: [{ row: 2, x: 300 }, { row: 4, x: 500 }]
+    },
+    {
+      mirror: false,
+      ladders: [
+        { gap: 0, x: 400, broken: false }, { gap: 0, x: 700, broken: true },
+        { gap: 1, x: 260, broken: false }, { gap: 1, x: 680, broken: true },
+        { gap: 2, x: 480, broken: false }, { gap: 2, x: 120, broken: false },
+        { gap: 3, x: 340, broken: true }, { gap: 3, x: 660, broken: false },
+        { gap: 4, x: 300, broken: false }
+      ],
+      hammers: [{ row: 1, x: 620 }, { row: 3, x: 460 }]
+    }
   ];
-  var HAMMER_SPOTS = [
-    { row: 2, x: 500 },
-    { row: 4, x: 300 }
-  ];
+
+  // Active layout state (set by applyLayout on every stage reset).
+  var GIRDERS = BASE_GIRDERS;
+  var LADDERS = LAYOUTS[0].ladders;
+  var HAMMER_SPOTS = LAYOUTS[0].hammers;
   var CAPTIVE = { row: 5, x: 400 };
   var OIL_DRUM = { x: 45, y: 560 };
   var APE = { x: 60, y: 108 };
+
+  function applyLayout(level) {
+    var L = LAYOUTS[(level - 1) % LAYOUTS.length];
+    GIRDERS = L.mirror ? mirrorGirders(BASE_GIRDERS) : BASE_GIRDERS;
+    LADDERS = L.ladders;
+    HAMMER_SPOTS = L.hammers;
+    APE = { x: L.mirror ? 740 : 60, y: 108 };
+    OIL_DRUM = { x: L.mirror ? 755 : 45, y: 560 };
+  }
+
+  /** Direction of increasing y (downhill) on a girder; 0 when flat. */
+  function downhillDir(row) {
+    var gd = GIRDERS[row];
+    return gd.y1 > gd.y0 ? 1 : (gd.y0 > gd.y1 ? -1 : 0);
+  }
 
   var WALK_SPEED = 130;
   var CLIMB_SPEED = 105;
@@ -80,6 +126,7 @@
   // ---- setup ------------------------------------------------------------
   function resetStage(g, keepScore) {
     var S = g.state;
+    applyLayout(g.level);
     S.barrels = [];
     S.barrelSpawnTimer = 1.2;
     S.fireball = null;
@@ -236,7 +283,9 @@
   function spawnBarrel(g) {
     var S = g.state;
     if (S.barrels.length >= 6) return;
-    S.barrels.push({ row: ROWS - 1, x: APE.x + 20, y: girderYAt(ROWS - 1, APE.x + 20), dir: 1, mode: 'roll', ladder: null, approachChecked: {} });
+    var dir = APE.x < 400 ? 1 : -1; // roll away from the ape, toward the far edge
+    var sx = APE.x + dir * 20;
+    S.barrels.push({ row: ROWS - 1, x: sx, y: girderYAt(ROWS - 1, sx), dir: dir, vy: 0, mode: 'roll', ladder: null, approachChecked: {} });
   }
 
   function updateBarrels(g, dt) {
@@ -257,6 +306,10 @@
     for (var i = S.barrels.length - 1; i >= 0; i--) {
       var b = S.barrels[i];
       if (b.mode === 'roll') {
+        // Slope dictates travel: barrels always roll downhill (flat rows keep
+        // their current direction).
+        var dh = downhillDir(b.row);
+        if (dh !== 0) b.dir = dh;
         b.x += b.dir * rollSpeed * dt;
         b.y = girderYAt(b.row, b.x);
         if (b.row > 0) {
@@ -269,10 +322,28 @@
             }
           }
         }
-        if (b.x < -20 || b.x > 820) {
-          if (b.row === 0) { S.barrels.splice(i, 1); continue; }
-          b.dir = -b.dir;
-          b.x = clamp(b.x, -18, 818);
+        // Reaching the low end of a girder: fall off it onto the next one
+        // (the classic zigzag). On the floor, roll off-screen and despawn.
+        if (b.x < 8 || b.x > 792) {
+          if (b.row === 0) {
+            if (b.x < -20 || b.x > 820) { S.barrels.splice(i, 1); continue; }
+          } else {
+            b.x = clamp(b.x, 6, 794);
+            b.mode = 'fall';
+            b.vy = 0;
+          }
+        }
+      } else if (b.mode === 'fall') {
+        b.vy += GRAVITY * dt;
+        b.y += b.vy * dt;
+        var landY = girderYAt(b.row - 1, b.x);
+        if (b.y >= landY) {
+          b.row -= 1;
+          b.y = landY;
+          b.mode = 'roll';
+          b.vy = 0;
+          var dhNew = downhillDir(b.row);
+          if (dhNew !== 0) b.dir = dhNew;
           b.approachChecked = {};
         }
       } else if (b.mode === 'ladder') {

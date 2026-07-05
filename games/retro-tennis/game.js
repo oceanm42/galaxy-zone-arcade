@@ -88,7 +88,11 @@
     var paddleVY = side === 'player' ? S.playerVY : S.aiVY;
     var rel = clamp((S.ballY - paddleY) / (PADDLE_H / 2), -1, 1);
     S.ballSpeed = Math.min(MAX_BALL_SPEED, S.ballSpeed * SPEED_INCREMENT);
-    var newVy = clamp(rel * MAX_BOUNCE_VY + paddleVY * ENGLISH_FACTOR, -MAX_BALL_SPEED * 0.85, MAX_BALL_SPEED * 0.85);
+    // Clamp vy to a fraction of the CURRENT ball speed (not the global max):
+    // an edge hit plus english could otherwise exceed ballSpeed, which made
+    // newVx collapse to 0 and the ball bounce vertically forever.
+    var vyCap = S.ballSpeed * 0.72;
+    var newVy = clamp(rel * MAX_BOUNCE_VY + paddleVY * ENGLISH_FACTOR, -vyCap, vyCap);
     var dirSign = side === 'player' ? 1 : -1;
     var newVx = Math.sqrt(Math.max(0, S.ballSpeed * S.ballSpeed - newVy * newVy)) * dirSign;
     S.ballVX = newVx;

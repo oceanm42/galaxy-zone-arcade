@@ -234,6 +234,7 @@
       g.fx.text(fl.x, fl.y - 12, '+200', { color: '#ffe600', size: 11 });
       g.audio.play('explode');
       fl.active = false;
+      fl.spawnCheckTimer = 10; // breathing room before the next flea
     } else {
       fl.vy *= FLEA_VY_BOOST;
       g.fx.burst(fl.x, fl.y, { color: '#ff8a00', count: 6, speed: 100, life: 0.25, size: 2 });
@@ -411,11 +412,10 @@
     fl.spawnCheckTimer -= dt;
     if (fl.spawnCheckTimer <= 0) {
       fl.spawnCheckTimer = 2;
-      if (!fl.active) {
-        var startRow = Math.floor(ROWS / 2);
-        var bottomCells = (ROWS - startRow) * COLS;
-        if (bottomHalfMushroomCount(S) < bottomCells * 0.16) spawnFlea(S);
-      }
+      // Classic trigger: the flea only shows up when the player's half of the
+      // board is genuinely bare (an absolute handful, not a percentage — a
+      // fraction of total cells fired constantly and flooded the field).
+      if (!fl.active && bottomHalfMushroomCount(S) < 6) spawnFlea(S);
     }
     if (!fl.active) return;
 
@@ -423,9 +423,13 @@
     var row = Math.floor(fl.y / CELL);
     if (row > fl.lastWakeRow && row >= 0 && row < ROWS) {
       fl.lastWakeRow = row;
-      if (!S.mush[row][fl.col]) S.mush[row][fl.col] = { hp: 4, poison: false };
+      // Scatter mushrooms (about a third of rows), and never in the bottom
+      // two rows — the player needs room to dodge.
+      if (!S.mush[row][fl.col] && row < ROWS - 2 && Math.random() < 0.35) {
+        S.mush[row][fl.col] = { hp: 4, poison: false };
+      }
     }
-    if (fl.y > HEIGHT + CELL) { fl.active = false; return; }
+    if (fl.y > HEIGHT + CELL) { fl.active = false; fl.spawnCheckTimer = 10; return; }
     if (playerOverlaps(S, fl.x, fl.y, CELL * 0.35)) handlePlayerDeath(g);
   }
 

@@ -73,7 +73,8 @@
     S.riders.push({
       x: clamp(p.x + rand(10, p.w - 10), 20, 780), y: p.y - RIDER_RADIUS - 1,
       vx: rand(-1, 1) * 60, vy: 0, tier: tier,
-      flapTimer: rand(0.3, 1.1), wanderTimer: rand(1, 2.4)
+      flapTimer: rand(0.3, 1.1), wanderTimer: rand(1, 2.4),
+      targetY: rand(120, 430), hoverTimer: rand(0.5, 1.5)
     });
   }
 
@@ -208,11 +209,24 @@
       for (var i = S.riders.length - 1; i >= 0; i--) {
         var r = S.riders[i];
         var def = TIERS[r.tier];
+        // Altitude-seeking flight: each rider holds a cruise height and flaps
+        // whenever it sinks below it, flapping urgently near the lava. (The
+        // old coin-flip-on-a-slow-timer AI lost to gravity and every enemy
+        // drowned itself.) Tiers differ in how crisply they hold altitude.
+        r.hoverTimer -= dt;
+        if (r.hoverTimer <= 0) {
+          var wantY = (r.tier === 'hunter' && p.alive) ? p.y : rand(110, 430);
+          r.targetY = clamp(wantY + rand(-40, 40), 60, LAVA_TOP - 130);
+          r.hoverTimer = rand(1.2, 2.6);
+        }
         r.flapTimer -= dt;
         if (r.flapTimer <= 0) {
-          var flapChance = r.tier === 'shadowlord' ? 0.9 : (r.tier === 'hunter' ? 0.7 : 0.5);
-          if (Math.random() < flapChance) r.vy = Math.max(-MAX_RISE, r.vy - FLAP_IMPULSE * rand(0.8, 1.05));
-          r.flapTimer = r.tier === 'shadowlord' ? rand(0.35, 0.7) : rand(0.55, 1.1);
+          var urgent = r.y + RIDER_RADIUS > LAVA_TOP - 90;
+          if (urgent || r.y > r.targetY) {
+            r.vy = Math.max(-MAX_RISE, r.vy - FLAP_IMPULSE * rand(0.85, 1.1));
+          }
+          var cadence = r.tier === 'shadowlord' ? rand(0.10, 0.20) : (r.tier === 'hunter' ? rand(0.14, 0.26) : rand(0.18, 0.34));
+          r.flapTimer = urgent ? 0.09 : cadence;
         }
         r.wanderTimer -= dt;
         if (r.tier === 'hunter' && p.alive) {

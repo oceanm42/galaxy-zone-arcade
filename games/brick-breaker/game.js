@@ -265,7 +265,9 @@
       return;
     }
     var rel = clamp((hitX - S.paddle.x) / (S.paddle.width / 2), -1, 1);
-    var angle = -Math.PI / 2 + rel * (Math.PI * 0.38);
+    // Cap deflection at 54 degrees from vertical: steeper caps (68deg+) let the
+    // ball leave nearly horizontal and crawl across the field for ages.
+    var angle = -Math.PI / 2 + rel * (Math.PI * 0.30);
     ball.dx = Math.sin(angle);
     ball.dy = -Math.abs(Math.cos(angle));
     S.paddleHits++;
