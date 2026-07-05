@@ -15,6 +15,8 @@
 One landing page, three complete arcades — every era of the Galaxy Zone,
 still running.
 
+**🕹️ Play it live: [galaxyzonearcade.com](https://galaxyzonearcade.com/)**
+
 | Location | Era | Built with | Where |
 |---|---|---|---|
 | No. 1 — The Original | Aug 2025 | Claude (model lost to the register tape) | `arcades/2025-08/` |
