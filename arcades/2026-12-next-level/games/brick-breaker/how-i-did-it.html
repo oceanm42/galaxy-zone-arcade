@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Did It: Brick Breaker | Sal's Galaxy Zone Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/arcade.css">
+</head>
+<body>
+  <article class="gz-story">
+    <h1>How I Did It: Brick Breaker</h1>
+    <p class="gz-story-byline">by Sal, Galaxy Zone Arcade</p>
+
+    <h2>Sal remembers the original cabinet</h2>
+    <p>There was a bricklayer named Walt who came in on his lunch break with mortar still on his boots. All morning he put them up, and at noon he paid me to knock them down. He was very good at it. One day he got the ball stuck up behind the wall, took his hands off the knob, folded his arms, and let the machine work. "First time all week," he said.</p>
+
+    <h2>What the next level changed</h2>
+    <p>Classic is the wall Walt knew. Eight rows, four colors, one ball. It speeds up after four hits, and after twelve, and again when you touch the orange and the red. Get up behind the wall and your paddle gets cut in half. People think that's a bug. No, that's 1976. They did that to you on purpose.</p>
+    <p>Remix has twelve walls somebody actually drew. There are bricks that blow up, bricks that slide, bricks that leak, and bricks that grow back. Little fellas in hard hats climb out of the ceiling and fix what you broke. And the more you hit before the ball comes home, the more each one pays.</p>
+    <p>Every fifth wall has a face. He's the foreman. He has notes.</p>
+
+    <h2>The spell that did it</h2>
+    <div class="gz-prompt-box">Give me the old wall first, exactly as mean as it was. Fast after
+four, faster after twelve, and cut the paddle when they get up
+top. Don't be nice about it. Then make a second version where
+the walls are pictures and the bricks have habits. I want a crew
+that puts bricks back while you're knocking them out, because
+that's what a job site is. And at the end of the week I want to
+meet the boss, and I want him to be made of bricks too.</div>
+
+    <h2>Under the hood</h2>
+    <ul>
+      <li>The ball doesn't hop from spot to spot. The machine draws the whole line it's about to travel and finds the first thing on it. Brick, pipe, paddle, whatever. So it can't sneak through a wall, no matter how fast it gets.</li>
+      <li>The angle comes from where it lands on your paddle, up to fifty-four degrees. I had it flatter once. You could go make a sandwich while it crossed the room.</li>
+      <li>Every brick has its own note. The higher rows ring higher, and a good run climbs the scale. Play well and you're practically whistling.</li>
+      <li>The capsules get hidden when the wall goes up, not when a brick breaks. So on the Daily, everybody's wall is hiding the same ones in the same place.</li>
+    </ul>
+    <p>Wall two is a portrait of Joystick. He has not commented.</p>
+
+    <div class="gz-back-links">
+      <a href="index.html">Play it</a>
+      <a href="../../index.html">Arcade</a>
+    </div>
+  </article>
+</body>
+</html>

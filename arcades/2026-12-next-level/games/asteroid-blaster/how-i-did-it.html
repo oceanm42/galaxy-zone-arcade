@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Did It: Asteroid Blaster | Sal's Galaxy Zone Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/arcade.css">
+</head>
+<body>
+  <article class="gz-story">
+    <h1>How I Did It: Asteroid Blaster</h1>
+    <p class="gz-story-byline">by Sal, Galaxy Zone Arcade</p>
+
+    <h2>Sal remembers the original cabinet</h2>
+    <p>The one I had made a sound like a heartbeat. Thump, thump, all day, faster the longer you took. In 1979 my bookkeeper was a woman named Lorraine, and her desk was on the other side of that wall. She told me her adding got faster every afternoon around four and she couldn't say why. I moved the machine. Her numbers slowed down and got better. I never told her.</p>
+
+    <h2>What the next level changed</h2>
+    <p>The summer version was honest work, but the rocks went off one side and popped up on the other, like a bad card trick. Now a rock can be half here and half over there at the same time, and you can hit either half. That's how the old one did it. The heartbeat is back too. It's on nobody's wall.</p>
+    <p>Everything is drawn in light. No pictures, just lines, with a little extra glow on the corners where the beam used to stop and think. When you lose, the ship comes apart one line at a time. It's sad. It's supposed to be.</p>
+    <p>Remix is a mining job. Rocks have ore in them, and if you scoop it quick, everything's worth more. Some rocks are ice, some have a short fuse, and some are magnets. One sector has a hole in it. The fifth has a rock with an eye. I'd shoot the shell first.</p>
+
+    <h2>The spell that did it</h2>
+    <div class="gz-prompt-box">Give me the one with the lines. The ship should slide like a
+station wagon on ice, and I want to be able to shoot a rock
+through the edge of the screen. Bring back the heartbeat. The
+little saucer should start out a lousy shot and get better as
+I do, because that's what my brother-in-law did at horseshoes.
+Then make a second one where the rocks are worth digging into,
+and one of them minds.</div>
+
+    <h2>Under the hood</h2>
+    <ul>
+      <li>The field has no edges as far as the machine knows. It's a doughnut. It always measures the short way round, so the small saucer will shoot you across the seam if that's closer.</li>
+      <li>Hyperspace rolls dice. About one in ten goes wrong, and it gets worse the more rocks there are. I left that in on purpose.</li>
+      <li>Gravity wells bend everything, your shots included. You can shoot around a corner if you've got the patience. I don't.</li>
+      <li>When it plays by itself, it imagines six ways to move, about a second ahead, and picks the one with the most elbow room. Then it aims with what's left.</li>
+    </ul>
+    <p>Clear a wave without touching the thrust and there's a medal in it. Lorraine would've called that good bookkeeping.</p>
+
+    <div class="gz-back-links">
+      <a href="index.html">Play it</a>
+      <a href="../../index.html">Arcade</a>
+    </div>
+  </article>
+</body>
+</html>
