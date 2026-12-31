@@ -20,6 +20,7 @@ function cabinet(m){
     <details><summary>Controls & service slip</summary><p>${game.controlsHelp.map(pair=>pair.join(' · ')).join('<br>')}</p>
     <p>A = Space / Z • B = Shift / X • P = pause • R = retry • M = mute • Esc = pause / leave. Controller D-pad or left stick, A/B, Start to pause, Back to leave.</p>
     <p>Bench test • ${m.tip}</p><p>“${m.note}” — Sal</p></details></section>`;
+  window.ArcadeSwitcher?.mount($('.cab nav a'), '2026-12-after-hours', m.slug);
   const canvas=$('canvas'),ctx=canvas.getContext('2d'),input=GZ.Input;
   input.attach(canvas,lifetime.signal);
   $('details').ontoggle=e=>{

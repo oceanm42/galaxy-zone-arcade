@@ -1,0 +1,75 @@
+.arcade-switch {
+  --switch-color: var(--gz-accent, var(--ink, #69faff));
+  flex: none;
+  font: bold 13px/1.3 'Courier New', monospace;
+}
+.arcade-switch > button {
+  font: inherit;
+  white-space: nowrap;
+  color: var(--switch-color);
+  background: #101225;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+.arcade-switch > button:hover,
+.arcade-switch:has(:popover-open) > button {
+  box-shadow: 0 0 10px color-mix(in srgb, var(--switch-color) 45%, transparent);
+}
+#arcade-versions {
+  position: fixed;
+  inset: auto;
+  left: clamp(8px, var(--trigger-left), 100vw - 328px);
+  top: clamp(8px, var(--trigger-bottom), 100dvh - 300px);
+  margin: 0;
+  box-sizing: border-box;
+  width: min(320px, 100vw - 16px);
+  max-height: calc(100dvh - 85px);
+  overflow: auto;
+  padding: 6px;
+  color: #f8f6ff;
+  background: #101125;
+  border: 1px solid var(--switch-color);
+  border-radius: 8px;
+  box-shadow: 0 10px 32px #000b;
+  text-align: left;
+  font: bold 14px/1.3 'Courier New', monospace;
+}
+#arcade-versions > :is(a, span) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 9px;
+  color: inherit;
+  border-radius: 4px;
+  text-decoration: none;
+}
+#arcade-versions small { white-space: nowrap; font-size: 12px; }
+#arcade-versions > [aria-current] { color: var(--switch-color); }
+#arcade-versions a:is(:hover, :focus-visible) { background: #323259; }
+.arcade-switch :focus-visible { outline: 2px solid white; outline-offset: 1px; }
+#arcade-versions p {
+  margin: 4px 6px 0;
+  padding: 10px 3px 5px;
+  border-top: 1px solid #484965;
+  color: #ffd48a;
+  font: normal 13px/1.4 'Courier New', monospace;
+}
+@media (max-width: 720px) {
+  :is(.gz-nav, .game-nav, .navigation-bar):has(.arcade-switch) {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px;
+    justify-content: space-between;
+  }
+  .navigation-bar:has(.arcade-switch) { left: 0; top: 0; max-width: 100vw; box-sizing: border-box; }
+  .navigation-bar:has(.arcade-switch) .nav-shortcut-hint { display: none; }
+  .arcade-switch > button { font-size: 12px; padding: 7px 6px; }
+  .gz-nav:has(.arcade-switch) .gz-nav-title { display: none; }
+  .gz-nav:has(.arcade-switch) { font-size: .5rem; }
+  .gz-nav:has(.arcade-switch) .gz-nav-actions { gap: 6px; }
+  .game-nav:has(.arcade-switch) .back-link { font-size: .6rem; }
+}

@@ -10,7 +10,7 @@ vm.createContext(env);
 for(const [,src] of fs.readFileSync('index.html','utf8').matchAll(/script src="([^"]+)"/g)){
   const code=fs.readFileSync(src,'utf8');
   const script=new vm.Script(code,{filename:src});
-  if(!src.endsWith('/main.js'))script.runInContext(env);
+  if(!src.endsWith('/main.js') && !src.endsWith('/arcade-switcher.js'))script.runInContext(env);
 }
 const {GZ,GZ_MANIFEST:catalog}=env;
 assert.equal(GZ.games.size,16);
