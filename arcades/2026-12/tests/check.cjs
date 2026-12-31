@@ -28,7 +28,7 @@ for(const m of catalog){
       g.step();if(frame%30===0)g.paint(ctx);
       assert(Number.isFinite(g.score));
     }
-    g.reset();g.progress(m.target-1);assert.equal(awards,0);
+    if(mode==='after'){GZ.data.stamps=GZ.data.stamps.filter(id=>id!==m.slug);awards=0}g.reset();g.progress(m.target-1);assert.equal(awards,0);
     g.progress(m.target);g.progress(m.target);assert.equal(awards,mode==='after'?1:0);
     g.addScore(123456);g.gameOver();assert(g.high>=123456);
     g.reset();assert.equal(g.count,0);assert.equal(g.time,0);

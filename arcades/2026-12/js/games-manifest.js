@@ -34,14 +34,14 @@
 // Goal, target, field instructions, Sal's service log, eight rows of pixel data.
 [
  ['Clear three mazes',3,'Gold gates alternate every four seconds. Use them to cut through walls.','Lou kept drawing shortcuts on the glass with a grease pencil. I finally wired a few in.','3c7efcf8f8fc7e3c'],
- ['Destroy the mothership',1,'Hit the armored saucer six times. Your bunkers grow back slowly.','June asked why the bunkers never got the night shift off. Now they patch themselves.','18247edbff245aa5'],
+ ['Destroy the mothership',6,'Hit the armored saucer six times. Your bunkers grow back slowly.','June asked why the bunkers never got the night shift off. Now they patch themselves.','18247edbff245aa5'],
  ['Deliver ten salvage cores',10,'Fly through loose cores, then return to the blue dock. Mind the gravity well.','I put a magnet under the table to show Astra what I meant. Lost two screws.','183c3c7e7effa581'],
  ['Reach the third rooftop',3,'Watch for blue moving platforms and yellow conveyor belts. Try the new express ladders.','The freight elevator next door gave me an idea. The freight bill gave me a fright.','3c7effbdff7e3c24'],
  ['Fill every bay',5,'Watch the rain. Traffic slows and the long gold ferry crosses the river.','Anybody who has waited for the bus on Foster in December knows this fellow.','66ff99ff7e3c7ec3'],
- ['Defeat the commander',1,'Break the flagship armor. Each escort you drop widens your gun range.','Three kids came in wearing matching flight jackets. I gave them a bigger target.','81245aff7e3c5a81'],
+ ['Defeat the commander',10,'Break the flagship armor. Each escort you drop widens your gun range.','Three kids came in wearing matching flight jackets. I gave them a bigger target.','81245aff7e3c5a81'],
  ['Clear three boards',3,'Hit the marked charges to blast nearby bricks. Catch M for multiball and L for lasers.','One cracked brick used to cost me a service call. Now a whole row goes and people cheer.','ff8181ff00183c18'],
  ['Beat both opponents',2,'Hold A to charge a return. Move on contact to bend the shot. First to eleven.','Ed said my paddle had no wrist. Fair enough. I spent a week learning about spin.','8181899989818181'],
- ['Defeat the queen',1,'Break the queen shell with eight shots while the swarm evolves. Avoid purple spores.','Found a beetle behind the coin box in 1982. I reckon this is her granddaughter.','42247edbff7e2442'],
+ ['Defeat the queen',8,'Break the queen shell with eight shots while the swarm evolves. Avoid purple spores.','Found a beetle behind the coin box in 1982. I reckon this is her granddaughter.','42247edbff7e2442'],
  ['Keep three cities through wave five',5,'Each wave improves the batteries. A drone takes the lead target every few seconds.','Mrs. Lau always protected the little house on the end. I put an extra drone over it.','18183c7e5a7effff'],
  ['Find five treasures',5,'Dig to the gems. Collecting one detonates its chamber.','A quarter rolled under this cabinet in July. Looking for it turned into a whole game.','7effbd7e3c180000'],
  ['Clear three structures',3,'Use the paired gold pads. Avoid tiles shaking loose after you land.','My nephew turned the plans sideways. I liked his version better.','183c7effdb995a3c'],

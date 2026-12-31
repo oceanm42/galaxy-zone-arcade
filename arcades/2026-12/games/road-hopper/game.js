@@ -68,6 +68,8 @@
         var isTurtleRow = (row % 2 === 0);
         lane.entities = makeEntities(row, 3, function () { return isTurtleRow ? (2 + Math.floor(Math.random() * 2)) : (2 + Math.floor(Math.random() * 3)); }, rspeed, rdir, isTurtleRow ? 'turtle' : 'log');
       }
+      if(g.night&&row===4)lane.entities=[{x:0,width:CELL_W*7,speed:90,dir:1,type:'log',ferry:true},
+        {x:460,width:CELL_W*4,speed:90,dir:1,type:'log',ferry:true}];
       S.lanes.push(lane);
     }
     S.timerMax = Math.max(15, 30 - (lvl - 1) * 2);
@@ -79,6 +81,7 @@
     S.bays = BAY_COLS.map(function (c) { return { col: c, filled: false, hasFly: false, hasCroc: false }; });
     S.bays[Math.floor(Math.random() * S.bays.length)].hasCroc = true;
     S.flyTimer = 5 + Math.random() * 6;
+    S.crocTimer=4;
     S.ladyTimer = 7 + Math.random() * 6;
     S.lady = null;
   }
@@ -144,6 +147,7 @@
     g.fx.burst(colToX(bay.col), rowToY(0), { color: '#39ff6a', count: 16, speed: 150 });
     g.fx.text(colToX(bay.col), rowToY(0) - 4, '+' + gain, { color: '#39ff6a', size: 10 });
 
+    if(g.night)g.progress(S.bays.filter(b=>b.filled).length);
     var allFilled = S.bays.every(function (b) { return b.filled; });
     if (allFilled) {
       g.addScore(1000);
@@ -164,7 +168,7 @@
       var lane = S.lanes[row];
       for (var i = 0; i < lane.entities.length; i++) {
         var e = lane.entities[i];
-        e.x += e.dir * e.speed * dt;
+        e.x += e.dir * e.speed * dt * (e.type==='car'&&S.raining?.63:1);
         if (e.dir > 0 && e.x > 800) e.x = -e.width;
         else if (e.dir < 0 && e.x + e.width < 0) e.x = 800;
         if (e.type === 'turtle') {
@@ -190,6 +194,14 @@
 
   function updateSpawns(g, dt) {
     var S = g.state;
+    S.crocTimer-=dt;
+    if(S.crocTimer<=0){
+      const old=S.bays.find(b=>b.hasCroc);
+      const free=S.bays.filter(b=>!b.filled&&!b.hasCroc&&!b.hasFly);
+      if(old)old.hasCroc=false;
+      if(free.length>1)free[Math.floor(Math.random()*free.length)].hasCroc=true;
+      S.crocTimer=4;
+    }
     S.flyTimer -= dt;
     if (S.flyTimer <= 0) {
       S.flyTimer = 9 + Math.random() * 8;
@@ -326,7 +338,7 @@
           ctx.fillStyle = '#eaf6ff';
           ctx.fillRect(e.x + (e.dir > 0 ? e.width - 8 : 4), y + 10, 4, 4);
         } else if (e.type === 'log') {
-          ctx.fillStyle = '#8b5a2b';
+          ctx.fillStyle = e.ferry?'#ffd451':'#8b5a2b';
           ctx.fillRect(e.x, y + 8, e.width, CELL_H - 16);
           ctx.strokeStyle = '#5a3a1a'; ctx.lineWidth = 1.5;
           ctx.strokeRect(e.x, y + 8, e.width, CELL_H - 16);
@@ -385,6 +397,7 @@
     },
 
     update: function (g, dt) {
+      g.state.raining=g.night&&g.time%14<7;
       updateLanes(g, dt);
       updateSpawns(g, dt);
       updatePlayer(g, dt);
@@ -405,6 +418,16 @@
 
       if (g.phase === 'ready') {
         g.draw.text(ctx, 'FIVE LANES. ONE RIVER. HOP.', 400, 300, { size: 11, color: '#39ff6a', align: 'center', glow: true });
+      }
+      if(g.night){
+        if(S.raining){
+          ctx.fillStyle='#b3dbff88';
+          for(let j=0;j<110;j++)ctx.fillRect(j*113%800,(j*71+g.time*420)%600,2,9);
+        }
+        ctx.fillStyle='#fff999';
+        S.lanes.forEach((lane,row)=>lane.entities.forEach(e=>{
+          if(e.type==='car')ctx.fillRect(e.x+(e.dir>0?e.width:0),rowToY(row),7,4);
+        }));
       }
     }
   });

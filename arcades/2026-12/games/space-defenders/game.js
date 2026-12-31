@@ -348,7 +348,7 @@
 
     if (S.ufo) {
       var u = S.ufo;
-      if (rectsOverlap(bullet.x, top, BULLET_W, bottom - top, u.x, u.y, UFO_W, UFO_H)) {
+      if ((!g.night || !S.armor) && rectsOverlap(bullet.x, top, BULLET_W, bottom - top, u.x, u.y, UFO_W, UFO_H)) {
         g.addScore(u.value);
         g.fx.text(u.x + UFO_W / 2, u.y, '+' + u.value, { color: COLOR_SCORE, size: 14 });
         g.fx.burst(u.x + UFO_W / 2, u.y + UFO_H / 2, { color: COLOR_ENEMY, count: 24, speed: 200, life: 0.6, size: 3 });
@@ -397,6 +397,8 @@
       g.setLevel(1);
 
       S.playerX = 400;
+      S.armor=6;
+      S.repair=0;
       S.invTimer = 0;
       S.playerBullet = null;
 
@@ -421,6 +423,30 @@
     },
 
     update: function (g, dt) {
+      if(g.night){
+        const state=g.state;
+        if((state.repair+=dt)>2.5){
+          state.repair=0;
+          state.bunkers.forEach((b,i)=>{
+            const mask=makeBunker(BUNKER_CENTERS[i],BUNKER_Y);
+            for(let r=0;r<b.rows;r++)for(let c=0;c<b.cols;c++){
+              if(!b.cells[r][c]&&mask.cells[r][c]){b.cells[r][c]=true;return}
+            }
+          });
+        }
+        if(state.armor>0){
+          const x=400+280*Math.sin(g.time*.67);
+          state.ufo={x:x-18,y:UFO_Y,dir:1,points:300};
+          const shot=state.playerBullet;
+          if(shot&&Math.abs(shot.x-x)<48&&Math.abs(shot.y-UFO_Y-8)<22){
+            state.playerBullet=null;
+            g.progress(7-state.armor);
+            g.addScore(100);
+            if(!--state.armor){state.ufo=null;g.audio.play('explode')}
+            else g.audio.play('hit');
+          }
+        }
+      }
       var S = g.state;
       var input = g.input;
 
@@ -531,6 +557,10 @@
           ctx.fillRect(px - CANNON_W / 2, CANNON_Y + 6, CANNON_W, CANNON_H - 6);
           ctx.fillRect(px - 5, CANNON_Y, 10, 10);
         });
+      }
+      if(g.night&&S.armor&&S.ufo){
+        g.sprite(ctx,S.ufo.x+18,UFO_Y+8,7);
+        ctx.fillStyle='#ff9966';ctx.fillRect(S.ufo.x-30,UFO_Y+40,S.armor*16,4);
       }
     }
   });

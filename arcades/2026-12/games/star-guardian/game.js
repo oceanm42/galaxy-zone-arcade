@@ -204,7 +204,7 @@
         ship.y = clamp(ship.y, TOP_BOUND, floorY);
 
         if (input.pressed('a') && S.fireCooldown <= 0 && S.lasers.length < MAX_LASERS) {
-          S.fireCooldown = LASER_COOLDOWN;
+          S.fireCooldown = LASER_COOLDOWN/(1+g.count*.12);
           S.lasers.push({ x: ship.x + ship.facing * SHIP_RADIUS, y: ship.y, vx: ship.facing * LASER_SPEED, life: LASER_LIFE });
           g.audio.play('laser');
         }
@@ -461,6 +461,16 @@
         if (consumed) S.lasers.splice(i, 1);
       }
 
+      if(g.night&&ship.alive){
+        if(!ship.carrying&&ship.y>groundY(ship.x)-65){
+          const passenger=S.humanoids.find(h=>h.state==='ground'&&Math.abs(wrapDelta(h.x-ship.x,WORLD_W))<55);
+          if(passenger){ship.carrying=passenger;passenger.state='held';g.audio.play('pickup')}
+        }else if(ship.carrying&&ship.y<100){
+          const h=ship.carrying;
+          h.state='ground';h.x=wrapMod(ship.x+WORLD_W/2,WORLD_W);ship.carrying=null;
+          g.progress(g.count+1);g.addScore(650);g.audio.play('powerup');
+        }
+      }
       // ================= ship catching a falling humanoid =================
       if (ship.alive && !ship.carrying) {
         for (i = 0; i < S.humanoids.length; i++) {
@@ -476,7 +486,7 @@
       }
       if (ship.alive && ship.carrying && ship.carrying.state === 'held') {
         var floor = groundY(ship.x) - GROUND_CLEARANCE;
-        if (ship.y > floor - 30) {
+        if (!g.night && ship.y > floor - 30) {
           ship.carrying.state = 'ground';
           ship.carrying.x = ship.x;
           g.addScore(500);
@@ -747,6 +757,10 @@
       // bombs + wave readout
       g.draw.text(ctx, 'BOMBS ' + S.bombs, 780, 56, { size: 9, color: '#00f0ff', align: 'right' });
       g.draw.text(ctx, 'HUMANS ' + humanoidsAliveCount(S), 780, 70, { size: 9, color: '#eaf6ff', align: 'right' });
+      if(g.night){
+        ctx.fillStyle='#49baff19';ctx.fillRect(0,32,800,68);
+        g.draw.text(ctx,S.ship.carrying?'↑ RETURN TO ORBIT':'ORBIT',400,55,{align:'center',size:13,color:'#7be9ff'});
+      }
     }
   });
 

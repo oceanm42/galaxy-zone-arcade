@@ -610,6 +610,8 @@
         S.mush.push(new Array(COLS).fill(null));
       }
       scatterMushrooms(S);
+      S.queen=8;S.qx=400;
+      if(g.night)S.mush.forEach((row,r)=>row.forEach((m,c)=>{if(m&&(c+r)%4===0)m.poison=true}));
       S.chains = [];
       spawnChains(S, S.wave);
       S.player = { x: WIDTH / 2, y: zoneBottomY() - CELL };
@@ -636,6 +638,14 @@
 
       // firing: single bullet on screen, rapid turnover
       S.fireCooldown = Math.max(0, S.fireCooldown - dt);
+      if(g.night&&S.queen){
+        S.qx=400+280*Math.sin(g.time*(.8+.035*(8-S.queen)));
+        if(S.bullet&&Math.abs(S.bullet.y-116)<30&&Math.abs(S.bullet.x-S.qx)<40){
+          S.bullet=null;S.queen--;g.progress(8-S.queen);g.addScore(180);
+          g.audio.play(S.queen?'hit':'bigExplode');
+          if(S.queen%2===0)S.scorpion.spawnTimer=0;
+        }
+      }
       if (!S.bullet && S.fireCooldown <= 0 && input.isDown('a')) {
         S.bullet = { x: S.player.x, y: S.player.y - PLAYER_HALF };
         g.audio.play('shoot');
@@ -718,6 +728,10 @@
 
       drawPlayer(g, ctx, S);
       drawBullet(g, ctx, S.bullet);
+      if(g.night&&S.queen){
+        g.sprite(ctx,S.qx,116,9);
+        ctx.fillStyle='#ffbe53';ctx.fillRect(S.qx-32,70,8*S.queen,4);
+      }
     }
   });
 })();

@@ -179,9 +179,10 @@
 
   function fireShot(g) {
     var S = g.state;
-    var cap = S.dual ? 4 : 2;
+    var cap = (S.dual ? 4 : 2)+(g.night?Math.min(6,Math.floor(S.escorts/2)):0);
     if (S.playerShots.length >= cap) return;
     var xs = S.dual ? [S.player.x - DUAL_GAP, S.player.x + DUAL_GAP] : [S.player.x];
+    if(g.night&&S.escorts>=2)xs.push(S.player.x-24,S.player.x+24);
     for (var i = 0; i < xs.length; i++) {
       if (S.playerShots.length >= cap) break;
       S.playerShots.push({ x: xs[i], y: PLAYER_Y - 16, vy: -PLAYER_SHOT_SPEED, w: 3, h: 14 });
@@ -647,6 +648,7 @@
     init: function (g) {
       var S = g.state;
       S.stars = [];
+      S.commander=10;S.escorts=0;
       for (var i = 0; i < 70; i++) {
         S.stars.push({ x: Math.random() * FIELD_W, y: Math.random() * FIELD_H, speed: 20 + Math.random() * 70, size: Math.random() < 0.15 ? 2 : 1 });
       }
@@ -661,6 +663,20 @@
     update: function (g, dt) {
       var S = g.state;
       S.stageTime += dt;
+      if(g.night){
+        S.escorts=Math.max(S.escorts,S.enemies.filter(e=>!e.alive).length);
+        S.cx=400+255*Math.sin(g.time*.9);
+        if(S.commander>0){
+          S.playerShots=S.playerShots.filter(b=>{
+            if(!S.commander||Math.abs(b.x-S.cx)>54||Math.abs(b.y-48)>30)return true;
+            S.commander--;g.progress(10-S.commander);g.addScore(150);g.audio.play(S.commander?'hit':'bigExplode');
+            return false;
+          });
+          if(Math.floor(g.time*60)%150===1&&!S.challenge.active){
+            for(const vx of [-90,0,90])S.enemyShots.push({x:S.cx,y:58,vx,vy:160,w:4,h:4});
+          }
+        }
+      }
       updateStars(S, dt);
       updatePlayer(g, dt);
 
@@ -747,6 +763,10 @@
 
       // stage badge
       g.draw.text(ctx, 'STAGE ' + g.level, 788, 590, { size: 8, color: ACCENT, align: 'right' });
+      if(g.night&&S.commander>0){
+        g.sprite(ctx,S.cx||400,48,10);
+        ctx.fillStyle='#ff9966';ctx.fillRect((S.cx||400)-50,6,S.commander*10,4);
+      }
     }
   });
 })();

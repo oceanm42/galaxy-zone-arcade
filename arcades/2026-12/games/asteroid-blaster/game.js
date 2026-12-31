@@ -126,6 +126,7 @@
   }
 
   function splitAsteroid(g, a) {
+    if(g.night)g.state.cores.push({x:a.x,y:a.y});
     g.addScore(a.points);
     g.fx.text(a.x, a.y, '+' + a.points, { color: '#ffe600', size: 11 });
     g.fx.burst(a.x, a.y, { color: '#eaf6ff', count: a.size === 'large' ? 20 : (a.size === 'medium' ? 14 : 9), speed: 150, life: 0.55, size: 3 });
@@ -187,6 +188,7 @@
       S.saucerBullets = [];
       S.fireCooldown = 0;
       S.hyperCooldown = 0;
+      S.cores=[];S.cargo=0;S.charges=2;
       S.respawnTimer = 0;
       S.waveClearTimer = 0;
       S.saucerSpawnTimer = rand(9, 15);
@@ -198,6 +200,17 @@
 
     update: function (g, dt) {
       var S = g.state, input = g.input, ship = S.ship;
+      if(g.night&&ship.alive){
+        const dx=600-ship.x,dy=180-ship.y,f=dt*12000/Math.max(5000,dx*dx+dy*dy);
+        ship.vx+=dx*f;ship.vy+=dy*f;
+        S.cores=S.cores.filter(c=>{
+          if(Math.hypot(c.x-ship.x,c.y-ship.y)>32)return true;
+          S.cargo++;g.audio.play('pickup');return false;
+        });
+        if(S.cargo&&Math.hypot(ship.x-400,ship.y-300)<50){
+          g.progress(g.count+S.cargo);g.addScore(250*S.cargo);S.cargo=0;S.charges=2;g.audio.play('powerup');
+        }
+      }
 
       if (S.fireCooldown > 0) S.fireCooldown -= dt;
       if (S.hyperCooldown > 0) S.hyperCooldown -= dt;
@@ -242,7 +255,7 @@
         }
 
         if (input.pressed('b') && S.hyperCooldown <= 0) {
-          S.hyperCooldown = HYPER_COOLDOWN;
+          S.hyperCooldown = g.night && S.charges>0 ? (S.charges--,.25) : HYPER_COOLDOWN;
           ship.x = rand(30, 770);
           ship.y = rand(30, 570);
           ship.vx = 0; ship.vy = 0;
@@ -485,6 +498,13 @@
 
       if (S.waveClearTimer > 0) {
         g.draw.text(ctx, 'WAVE CLEAR', 400, 280, { size: 16, color: '#ffe600', align: 'center', glow: true });
+      }
+      if(g.night){
+        g.state.cores.forEach(c=>g.sprite(ctx,c.x,c.y,3));
+        for(const [x,y,r,color] of [[400,300,50,'#4adfff'],[600,180,30,'#fe7878']]){
+          ctx.strokeStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();
+        }
+        g.draw.text(ctx,'CARGO '+g.state.cargo+'   WARP '+g.state.charges,16,580,{size:14,color:'#4adfff'});
       }
     }
   });

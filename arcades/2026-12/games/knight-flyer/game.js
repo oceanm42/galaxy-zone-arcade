@@ -156,6 +156,7 @@
 
     update: function (g, dt) {
       var S = g.state, input = g.input, p = S.player;
+      if(g.night&&p.x>=335&&p.x<=465&&p.alive)p.vy=Math.max(-260,p.vy-660*dt);
 
       // ================= player =================
       if (p.alive) {
@@ -310,6 +311,9 @@
           if (dist(p.x, p.y, r.x, r.y) < RIDER_RADIUS * 1.6) {
             var diff = p.y - r.y; // negative = player higher
             if (diff < -JOUST_MARGIN) {
+              if(g.night&&!r.cracked){
+                r.cracked=true;r.vy=140;p.vy=-190;p.invuln=.45;g.audio.play('hit');continue;
+              }
               // player wins
               g.addScore(TIERS[r.tier].points);
               g.fx.text(r.x, r.y, '+' + TIERS[r.tier].points, { color: '#ffe600', size: 11 });
@@ -426,6 +430,7 @@
       for (i = 0; i < S.riders.length; i++) {
         var r = S.riders[i];
         drawMount(g, ctx, r.x, r.y, TIERS[r.tier].color, r.vx < 0 ? -1 : 1);
+        if(g.night&&!r.cracked){ctx.fillStyle='#ffb73e';ctx.fillRect(r.x-10,r.y-20,20,4)}
       }
 
       // pterodactyl
@@ -451,6 +456,10 @@
 
       if (S.waveTransitionTimer <= 0 && S.ridersToSpawn > 0) {
         g.draw.text(ctx, 'WAVE ' + g.level + '  ·  RIDERS LEFT ' + S.riders.length, 400, 26, { size: 9, color: '#ffe600', align: 'center' });
+      }
+      if(g.night){
+        ctx.fillStyle='#80f5ff66';
+        for(let j=0;j<40;j++)ctx.fillRect(335+j*43%130,590-(g.time*140+j*29)%580,2,10);
       }
     }
   });

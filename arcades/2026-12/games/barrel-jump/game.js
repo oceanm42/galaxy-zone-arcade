@@ -127,6 +127,7 @@
   function resetStage(g, keepScore) {
     var S = g.state;
     applyLayout(g.level);
+    if(g.night)LADDERS=LADDERS.concat([1,2,3].map(gap=>({gap,x:400,broken:false})));
     S.barrels = [];
     S.barrelSpawnTimer = 1.2;
     S.fireball = null;
@@ -200,6 +201,10 @@
       if (input.isDown('left')) moveDir = -1;
       else if (input.isDown('right')) moveDir = 1;
       if (moveDir !== 0) P.facing = moveDir;
+      if(g.night){
+        if(P.row===2)P.x+=52*dt;
+        if(P.row===1&&Math.abs(P.x-(400+215*Math.sin(g.time)))<58)P.x+=215*Math.cos(g.time)*dt;
+      }
       P.x = clamp(P.x + moveDir * WALK_SPEED * dt, 10, 790);
       P.y = girderYAt(P.row, P.x);
 
@@ -634,6 +639,15 @@
         });
       }
 
+      if(g.night){
+        const x=400+215*Math.sin(g.time);
+        ctx.fillStyle='#59dfff';ctx.fillRect(x-58,girderYAt(1,x),116,8);
+        ctx.fillStyle='#ffcb53';
+        for(let j=0;j<20;j++){
+          const bx=(j*40+52*g.time)%800;
+          ctx.fillRect(bx,girderYAt(2,bx),20,5);
+        }
+      }
       drawPlayer(g, ctx);
 
       // HUD extras

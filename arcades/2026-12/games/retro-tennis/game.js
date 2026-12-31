@@ -71,10 +71,10 @@
     if (S.aiReactionTimer <= 0) {
       S.aiReactionTimer = AI_BASE_REACTION * (1 + ease);
       var noise = (Math.random() * 2 - 1) * (26 + ease * 50);
-      S.aiTargetY = S.ballY + noise;
+      S.aiTargetY = S.ballY + noise + (g.night&&g.count?S.ballVY*.09:0);
     }
     var targetY = S.ballVX > 0 ? S.aiTargetY : 300; // drift to center when the ball is coming from the AI's own hit
-    var speed = AI_BASE_SPEED * (1 - ease);
+    var speed = AI_BASE_SPEED * (1 - ease)*(g.night&&!g.count?.76:1);
     var oldY = S.aiY;
     if (S.aiY < targetY - 4) S.aiY = Math.min(targetY, S.aiY + speed * dt);
     else if (S.aiY > targetY + 4) S.aiY = Math.max(targetY, S.aiY - speed * dt);
@@ -88,6 +88,13 @@
     var paddleVY = side === 'player' ? S.playerVY : S.aiVY;
     var rel = clamp((S.ballY - paddleY) / (PADDLE_H / 2), -1, 1);
     S.ballSpeed = Math.min(MAX_BALL_SPEED, S.ballSpeed * SPEED_INCREMENT);
+    if(g.night){
+      S.spin=side==='player'?paddleVY*.7:0;
+      if(side==='player'&&S.charge>=.65){
+        S.ballSpeed=Math.min(MAX_BALL_SPEED,S.ballSpeed*1.4);
+        S.charge=0;g.audio.play('laser');
+      }
+    }
     // Clamp vy to a fraction of the CURRENT ball speed (not the global max):
     // an edge hit plus english could otherwise exceed ballSpeed, which made
     // newVx collapse to 0 and the ball bounce vertically forever.
@@ -183,6 +190,12 @@
     }
 
     if (S.playerScore >= WIN_SCORE || S.aiScore >= WIN_SCORE) {
+      if(g.night&&S.playerScore>=WIN_SCORE){
+        g.progress(g.count+1);
+        if(g.count===1){
+          S.playerScore=S.aiScore=0;S.matchPointFired=false;resetRound(S);g.audio.play('levelup');return;
+        }
+      }
       g.gameOver();
       return;
     }
@@ -209,6 +222,12 @@
     },
 
     update: function (g, dt) {
+      if(g.night){
+        const s=g.state;
+        s.charge=g.input.isDown('a')?Math.min(1,(s.charge||0)+dt):0;
+        if(s.awaitingServe)s.spin=0;
+        s.ballVY=clamp(s.ballVY+(s.spin||0)*dt,-MAX_BALL_SPEED,MAX_BALL_SPEED);
+      }
       var S = g.state;
       var input = g.input;
 
@@ -281,6 +300,10 @@
 
       if (S.awaitingServe && g.phase === 'playing') {
         g.draw.text(ctx, 'PRESS SPACE TO SERVE', 400, 340, { size: 10, color: '#ffe600', align: 'center' });
+      }
+      if(g.night){
+        g.draw.text(ctx,g.count?'02 / JUNE':'01 / ED',22,24,{size:14,color:'#ffe18e'});
+        ctx.fillStyle='#ffae55';ctx.fillRect(22,38,150*(S.charge||0),6);
       }
     }
   });

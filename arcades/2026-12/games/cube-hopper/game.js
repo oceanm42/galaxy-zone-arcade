@@ -61,6 +61,7 @@
   function initLevel(g) {
     var S = g.state, lvl = g.level;
     S.pyramid = [];
+    S.crack=null;S.rotateAt=g.time+12;
     for (var r = 0; r < ROWS_N; r++) {
       S.pyramid[r] = [];
       for (var c = 0; c <= r; c++) S.pyramid[r][c] = { stage: 0 };
@@ -205,6 +206,13 @@
         P.hopping = false;
         P.row = P.toRow; P.col = P.toCol;
         hopOnCube(g, P.row, P.col);
+        if(g.night&&!S.cascadeActive){
+          if(P.row===4&&(P.col===0||P.col===4)){
+            P.col=4-P.col;g.audio.play('warp');
+          }else if(P.row>1 && (P.col+P.row)%3===0){
+            S.crack={r:P.row,c:P.col,at:g.time+1.5};
+          }
+        }
       }
     } else {
       var toFire = P.bufferedDir || pressedDir;
@@ -425,6 +433,17 @@
     update: function (g, dt) {
       var S = g.state;
       if (S.cascadeActive) { updateCascade(g, dt); return; }
+      if(g.night){
+        const f=S.crack;
+        if(f&&g.time>f.at){
+          if(!S.player.hopping&&S.player.row===f.r&&S.player.col===f.c)killPlayer(g);
+          S.crack=null;
+        }
+        if(g.time>S.rotateAt&&!S.player.hopping){
+          S.pyramid.forEach(row=>row.unshift(row.pop()));
+          S.rotateAt=g.time+12;g.audio.play('move');
+        }
+      }
       updatePlayer(g, dt);
       updateEnemies(g, dt);
       checkCollisions(g);
@@ -452,6 +471,12 @@
             }
           }
           drawCube(ctx, pos.x, pos.y, color, glowIt, g);
+          if(g.night&&r===4&&(c===0||c===4)){
+            ctx.fillStyle='#ffdd58';ctx.fillRect(pos.x-12,pos.y-3,24,6);
+          }
+          if(S.crack?.r===r&&S.crack.c===c){
+            ctx.fillStyle='#ff3344';ctx.fillRect(pos.x-18,pos.y,24*(S.crack.at-g.time),5);
+          }
         }
       }
 

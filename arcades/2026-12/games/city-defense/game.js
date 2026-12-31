@@ -205,6 +205,7 @@
       for (var k = 0; k < ammo; k++) S.tallyQueue.push(5);
     }
     var survivors = aliveCities(S).length;
+    if(g.night&&survivors>=3)g.progress(S.wave);
     for (i = 0; i < survivors; i++) S.tallyQueue.push(100);
     S.tallyTimer = 0;
   }
@@ -269,7 +270,10 @@
         } else if (S.tallyQueue.length === 0) {
           S.tallyPause -= dt;
           if (S.tallyPause <= 0) {
-            S.batteries.forEach(function (b) { if (b.alive) b.ammo = BATTERY_AMMO_MAX; });
+            S.batteries.forEach(function (b) { if (b.alive){
+              b.ammo=BATTERY_AMMO_MAX+(g.night?Math.min(S.wave,8):0);
+              if(g.night)b.speed=Math.min(900,b.speed+40);
+            } });
             S.wave++;
             S.warheads = []; S.bombers = []; S.interceptors = []; S.blossoms = [];
             S.spawnedCount = 0;
@@ -284,6 +288,15 @@
 
       // ---- 'active' / 'clearing' ----
       if (input.pointer.pressed) fireInterceptor(g, input.pointer.x, input.pointer.y);
+      S.sight??={x:400,y:240};
+      S.sight.x=clamp(S.sight.x+(input.isDown('right')-input.isDown('left'))*360*dt,0,800);
+      S.sight.y=clamp(S.sight.y+(input.isDown('down')-input.isDown('up'))*360*dt,0,540);
+      if(input.pressed('a'))fireInterceptor(g,S.sight.x,S.sight.y);
+      if(g.night&&S.warheads.length&&g.time>=(S.nextDrone||0)){
+        const i=S.warheads.reduce((best,w,j)=>w.y>S.warheads[best].y?j:best,0);
+        const w=S.warheads[i];S.droneX=w.x;S.nextDrone=g.time+6;
+        killWarhead(g,w,i);
+      }
 
       if (S.waveState === 'active') {
         S.spawnTimer -= dt;
@@ -531,6 +544,10 @@
       } else if (S.waveState === 'gameover') {
         g.draw.text(ctx, 'THE END', 400, 300, { size: 40, color: ACCENT, align: 'center', glow: true });
       }
+      if(S.sight){
+        ctx.strokeStyle='#fffccd';ctx.strokeRect(S.sight.x-7,S.sight.y-7,14,14);
+      }
+      if(g.night)g.sprite(ctx,S.droneX||400,32,4);
     }
   });
 })();

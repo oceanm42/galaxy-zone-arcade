@@ -246,6 +246,11 @@
   function fuseTBucketPoints(t) { return t > 0.66 ? 250 : (t >= 0.33 ? 500 : 750); }
 
   function killEnemy(g, idx, viaZapper) {
+    if(g.night&&!viaZapper){
+      const s=g.state;
+      s.combo=g.time<(s.until||0)?s.combo+1:1;s.until=g.time+3;
+      if(s.combo%4===0){s.zapsUsed=Math.max(0,s.zapsUsed-1);g.audio.play('powerup')}
+    }
     var S = g.state;
     var e = S.enemies[idx];
     var pos = enemyScreenPos(S.well, e);
@@ -338,6 +343,9 @@
     if (S.bolts.length >= MAX_BOLTS || S.boltCooldown > 0) return;
     S.boltCooldown = BOLT_COOLDOWN;
     S.bolts.push({ lane: Math.round(S.player.lane), t: 1, prevT: 1 });
+    if(g.night&&S.bolts.length<MAX_BOLTS){
+      S.bolts.push({lane:nextLane(S.well,Math.round(S.player.lane),1),t:1,prevT:1});
+    }
     g.audio.play('laser');
   }
 

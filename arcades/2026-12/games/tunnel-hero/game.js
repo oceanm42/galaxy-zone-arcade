@@ -137,6 +137,12 @@
       S.rocks.push({ row: ROCK_SPOTS[k][0], col: ROCK_SPOTS[k][1], state: 'idle', timer: 0, startRow: ROCK_SPOTS[k][0] });
     }
     S.rocksDropped = 0;
+    S.gems=[];
+    if(g.night)for(let r=3;r<=13;r+=2){
+      let c=(r*7+S.levelNum)%17+1;
+      while(rockAt(S,r,c))c=(c+1)%COLS;
+      S.gems.push({r,c});
+    }
     S.veg = null;
     S.levelTime = 0;
     resetPlayer(S);
@@ -202,6 +208,14 @@
       P.col += P.dir.dx;
       P.row += P.dir.dy;
       carve(g, P.row, P.col);
+      if(g.night)S.gems=S.gems.filter(({r,c})=>{
+        if(r!==P.row||c!==P.col)return true;
+        for(let y=r-1;y<=r+1;y++)for(let x=c-1;x<=c+1;x++){
+          if(inBounds(y,x)&&!rockAt(S,y,x))carve(g,y,x);
+        }
+        g.addScore(350);g.progress(g.count+1);g.audio.play('explode');
+        g.fx.burst(cx(c),cy(r),{color:'#ffdf78',count:24});return false;
+      });
       if (qActive && walkable(S, P.row + q.dy, P.col + q.dx)) {
         P.dir = q;
         S.facing = q;
@@ -800,6 +814,7 @@
     render: function (g, ctx) {
       var S = g.state;
       drawWorld(ctx, S, g);
+      S.gems.forEach(({r,c})=>g.sprite(ctx,cx(c),cy(r),3));
       drawRocks(ctx, S);
       drawVeg(ctx, S, g);
       for (var i = 0; i < S.enemies.length; i++) drawEnemy(ctx, S.enemies[i], S, g);
