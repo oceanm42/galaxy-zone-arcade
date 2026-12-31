@@ -43,3 +43,49 @@ GZ.street=function(canvas){
     }
   };
 };
+
+// Scenic layers stay below the playfield, clear of collision markers.
+GZ.Draw.scenery=function(ctx,m,t,level){
+  if(GZ.data.reduce)t=0;
+  const n=m.number;
+  function rect(x,y,w,h,color){
+    ctx.fillStyle=color;
+    ctx.fillRect(Math.round(x),Math.round(y),w,h);
+  }
+  rect(0,0,800,600,'#080819');
+  const glow=ctx.createLinearGradient(0,0,0,600);
+  glow.addColorStop(0,m.accent+'09');glow.addColorStop(.6,'#24134355');glow.addColorStop(1,m.accent+'19');
+  rect(0,0,800,600,glow);
+  if([2,3,6,10,12,14,16].includes(n)){
+    for(let i=0;i<70;i++){
+      const d=i%3+1;
+      rect((i*173+800-(t*d*4)%800)%800,(i*i*13+n*37)%600,d,d,'#dcecff35');
+    }
+    const x=120+(n*89)%560,y=88+(n*67)%285;
+    for(let i=-16;i<=16;i++){
+      const w=Math.floor(Math.sqrt(256-i*i))*5;
+      rect(x-w,y+i*5,w*2,5,i%6===0?'#ac81dc18':m.accent+'0c');
+    }
+    for(let i=-20;i<=20;i++)rect(x+i*6,y-i*2,9,4,m.accent+'13');
+  }
+  if([1,4,8,10,13,15].includes(n)){
+    for(let i=0;i<32;i++){
+      const x=i*25,h=32+((i*57+n*19)%112);
+      rect(x,600-h,23,h,'#0c0c21');
+      for(let j=8;j<h-4;j+=13)if((j+i)%3)rect(x+5,600-h+j,10,5,m.accent+'22');
+    }
+  }
+  if([7,8,9].includes(n)){
+    for(let i=0;i<=800;i+=40)rect(i,0,1,600,m.accent+'0b');
+    for(let i=0;i<600;i+=40)rect(0,i,800,1,m.accent+'0b');
+  }
+  if([1,4,13].includes(n)){
+    for(let i=0;i<2;i++){
+      const x=i?735:65;
+      rect(x-2,0,4,74,'#443352');
+      rect(x-32,72,64,65,'#241537');
+      rect(x-29,75,58,59,'#0f1028');
+      GZ.Draw.sprite(ctx,m,x,103,5,t);
+    }
+  }
+};

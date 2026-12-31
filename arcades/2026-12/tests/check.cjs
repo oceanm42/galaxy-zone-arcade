@@ -38,3 +38,51 @@ assert.equal(GZ.data.stamps.length,16);
 assert.equal(GZ.validate(JSON.parse(storage['gza.v3'])).stamps.length,16);
 assert.throws(()=>GZ.validate({...GZ.data,stamps:['bad']}));
 console.log('32 simulations, scoring, stamp and save checks passed');
+for(let i=0;i<3;i++){
+  const solution=env.panel(i);
+  assert(env.power(solution,i+3).win);
+  const scrambled=solution.map((b,k)=>k%3===2?b:env.rotate(b));
+  assert(!env.power(scrambled,i+3).win);
+  for(let j=0;j<solution.length;j++){
+    for(let k=0;k<4&&scrambled[j]!==solution[j];k++)scrambled[j]=env.rotate(scrambled[j]);
+  }
+  assert(env.power(scrambled,i+3).win);
+}
+for(const mode of ['after','classic']){
+  const g=GZ.session(catalog[4],mode,input,false,()=>{});
+  g.reset();frame=1;
+  const s=g.state;
+  for(const bay of s.bays){
+    while(bay.hasCroc)g.step();
+    Object.assign(s.player,{hopping:true,toRow:0,toCol:bay.col,hopT:1});
+    g.step();
+  }
+  assert.equal(g.level,2);
+}
+console.log('Boards and crossing checks passed');
+const play=i=>{
+  frame=1;
+  const g=GZ.session(catalog[i],'after',input,false,()=>{});
+  g.reset();return g;
+};
+const maze=play(0);
+assert.equal(maze.state.gates.length,6);
+const gates=()=>maze.state.gates.map(({r,c})=>maze.state.grid[r][c]).join('');
+maze.step();const first=gates();maze.time=4;maze.step();
+assert.notEqual(first,gates());
+const mothership=play(1);
+for(let i=1;i<=6;i++){
+  mothership.state.playerBullet={x:400,y:60,vy:-500};
+  mothership.step();assert.equal(mothership.count,i);
+}
+const salvage=play(2);
+salvage.state.cores=[{x:400,y:300}];salvage.step();assert.equal(salvage.count,1);
+const fleet=play(5);
+fleet.state.playerShots=[{x:400,y:48}];fleet.step();assert.equal(fleet.count,1);
+const bugs=play(8);
+bugs.state.bullet={x:400,y:116};bugs.step();assert.equal(bugs.count,1);
+const rescue=play(13), ship=rescue.state.ship;
+rescue.state.humanoids[0].x=ship.x;
+ship.y=590;rescue.step();assert(ship.carrying);
+ship.y=60;rescue.step();assert.equal(rescue.count,1);
+console.log('Gate, boss hit, salvage and evacuation checks passed');

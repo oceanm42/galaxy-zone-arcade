@@ -26,6 +26,8 @@ function floor(hash){
     <section class="links"><a href="#floor">Arcade floor</a><a href="#directory">Directory</a><a href="#card">Punch card</a><a href="#wall">Score wall</a><a href="#story">Sal’s story</a>
     <a href="#bench">Repair bench ${count>=8?'⚡':''}</a></section>
     <article></article><footer>SE FOSTER RD &nbsp; / &nbsp; EST. 1978 &nbsp; / &nbsp; ASTRA 6.3</footer>`;
+  const active=document.querySelector('.links a[href="#'+(['directory','card','wall','story','bench'].includes(hash)?hash:'floor')+'"]');
+  if(active)active.setAttribute('aria-current','page');
   const article=$('article'),street=GZ.street($('header canvas'));
   let demos=[],elapsed=0,index=0;
   const row=m=>`<a class="row" href="#${revealed(m)?m.slug:'delivery'}"><b>${p.stamps.includes(m.slug)?'★':'·'} ${title(m)}</b><span>${!revealed(m)?'Open the parcel':hash==='wall'?
@@ -69,6 +71,24 @@ function floor(hash){
     const last=all('.machine').find(a=>a.hash==='#'+lastCabinet);
     if(last)last.focus();
   }
+  if(hash==='card'){
+    const scores=Object.values(p.scores);
+    const trophies=[
+      ['First quarter',Object.keys(p.plays).length>0],
+      ['Full house',Object.keys(p.plays).length===16],
+      ['Five figures',scores.some(v=>v>=10000)],
+      ['Both shifts',catalog.some(m=>p.scores[m.slug+'-classic']&&p.scores[m.slug+'-after'])],
+      ['Apprentice',p.notes.length===16],
+      ['Local legend',catalog.every(m=>Math.max(p.scores[m.slug+'-after']||0,p.scores[m.slug+'-classic']||0)>m.number*250)]
+    ];
+    article.insertAdjacentHTML('afterbegin','<h2>Trophy case</h2><div class="rewards">'+
+      trophies.map(([t,won])=>'<b class="'+(won?'lit':'')+'">'+(won?'★ ':'☆ ')+t+'</b>').join('')+'</div>');
+    if(p.notes.length){
+      const journal=document.createElement('details');
+      journal.innerHTML='<summary>Collected service slips</summary>'+catalog.filter(m=>p.notes.includes(m.slug)&&revealed(m)).map(m=>'<p><b>'+title(m)+'</b> • '+m.note+'</p>').join('');
+      article.append(journal);
+    }
+  }
   street(0);
   return {tick(dt,t){
     if(p.reduce||document.hidden)return;
@@ -90,6 +110,7 @@ function settings(el){
     if(e.id==='muted')GZ.Audio.toggleMuted();
     else p[e.id]=e.type==='checkbox'?e.checked:+e.value;
     GZ.Audio.mix();GZ.save();
+    if(['reduce','palette'].includes(e.id))route();
   });
   $('#apply').onclick=()=>{
     const keys=Object.fromEntries(all('select').map(s=>[s.dataset.action,'Key'+s.value]));

@@ -101,7 +101,7 @@
         var y = TOP_Y + row * (BRICK_H + ROW_GAP);
         var tier = ROW_POINTS[row];
         var type = 'normal';
-        if (isFortress && (row === 0 || row === ROWS - 1 || col === 0 || col === COLS - 1)) {
+        if (isFortress && !(row===ROWS-1 && Math.abs(col-COLS/2)<2) && (row === 0 || row === ROWS - 1 || col === 0 || col === COLS - 1)) {
           type = 'gold';
         } else if (level >= 2 && Math.random() < 0.22) {
           type = 'silver';

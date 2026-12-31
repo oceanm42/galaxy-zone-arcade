@@ -205,6 +205,7 @@
       if (P.hopT >= 1) {
         P.hopping = false;
         P.row = P.toRow; P.col = P.toCol;
+        if(g.night&&S.pyramid[P.row][P.col].downUntil>g.time){killPlayer(g);return}
         hopOnCube(g, P.row, P.col);
         if(g.night&&!S.cascadeActive){
           if(P.row===4&&(P.col===0||P.col===4)){
@@ -436,6 +437,7 @@
       if(g.night){
         const f=S.crack;
         if(f&&g.time>f.at){
+          S.pyramid[f.r][f.c].downUntil=g.time+2;
           if(!S.player.hopping&&S.player.row===f.r&&S.player.col===f.c)killPlayer(g);
           S.crack=null;
         }
@@ -470,6 +472,7 @@
               glowIt = true;
             }
           }
+          if(g.night&&cube.downUntil>g.time&&!S.cascadeActive)continue;
           drawCube(ctx, pos.x, pos.y, color, glowIt, g);
           if(g.night&&r===4&&(c===0||c===4)){
             ctx.fillStyle='#ffdd58';ctx.fillRect(pos.x-12,pos.y-3,24,6);

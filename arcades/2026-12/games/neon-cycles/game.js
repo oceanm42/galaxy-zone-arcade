@@ -316,6 +316,11 @@
     });
     if (!cyc.alive) return;
     // glowing head: bright core + color shell
+    if(cyc.isPlayer){
+      ctx.save();ctx.translate(head.x,head.y);
+      ctx.rotate(Math.atan2(cyc.dir.dy,cyc.dir.dx));
+      g.sprite(ctx,0,0,2);ctx.restore();return;
+    }
     g.draw.glow(ctx, cyc.color, 16, function () {
       ctx.fillStyle = cyc.color;
       ctx.beginPath();

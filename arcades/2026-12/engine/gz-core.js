@@ -20,9 +20,9 @@
         if(m.levelGoal)g.progress(n-1);
       },
       progress(n){
-        if(!g.night||preview||g.phase!=='playing')return;
+        if(!g.night||g.phase!=='playing')return;
         g.count=Math.max(g.count,Math.min(n,m.target));
-        if(g.count>=m.target&&!p.stamps.includes(m.slug)){
+        if(!preview&&g.count>=m.target&&!p.stamps.includes(m.slug)){
           p.stamps.push(m.slug);
           GZ.save();
           g.audio.play('stamp');
@@ -54,6 +54,7 @@
       paint(ctx){
         ctx.save();
         ctx.clearRect(0,0,800,600);
+        GZ.Draw.scenery(ctx,m,g.time,g.level);
         if(!preview){
           const offset=g.fx.getShakeOffset();ctx.translate(offset.x,offset.y);
         }

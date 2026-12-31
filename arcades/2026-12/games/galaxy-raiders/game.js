@@ -672,7 +672,8 @@
             S.commander--;g.progress(10-S.commander);g.addScore(150);g.audio.play(S.commander?'hit':'bigExplode');
             return false;
           });
-          if(Math.floor(g.time*60)%150===1&&!S.challenge.active){
+          if(g.time>=(S.volleyAt||2.5)&&!S.challenge.active){
+            S.volleyAt=g.time+2.5;
             for(const vx of [-90,0,90])S.enemyShots.push({x:S.cx,y:58,vx,vy:160,w:4,h:4});
           }
         }

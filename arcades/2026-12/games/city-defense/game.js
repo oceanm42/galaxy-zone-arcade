@@ -214,7 +214,7 @@
     slug: 'city-defense',
     touchLayout: 'aim-tap',
     hud: ['score', 'level'],
-    controlsHelp: [['MOUSE / TOUCH', 'Aim crosshair'], ['CLICK / TAP', 'Fire nearest battery']],
+    controlsHelp: [['Arrows + A', 'Move sight and fire'], ['MOUSE / TOUCH', 'Aim crosshair'], ['CLICK / TAP', 'Fire nearest battery']],
     state: {},
 
     init: function (g) {

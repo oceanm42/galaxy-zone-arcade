@@ -368,13 +368,7 @@
     var x = currentX(P);
     var y = rowToY(currentRow(P));
     if (P.hopping) y -= Math.sin(P.hopT * Math.PI) * 14;
-    g.draw.glow(ctx, '#39ff6a', 12, function () {
-      ctx.fillStyle = '#39ff6a';
-      ctx.beginPath(); ctx.arc(x, y, CELL_W * 0.36, 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.fillStyle = '#07070c';
-    ctx.beginPath(); ctx.arc(x - 6, y - 4, 2.5, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(x + 6, y - 4, 2.5, 0, Math.PI * 2); ctx.fill();
+    g.sprite(ctx,x,y,4);
     if (P.carryingLady) {
       ctx.fillStyle = '#ff2ec4';
       ctx.beginPath(); ctx.arc(x, y - 18, 6, 0, Math.PI * 2); ctx.fill();

@@ -61,3 +61,19 @@ main:fullscreen,.expanded{background:#0f0b1c;overflow:auto;max-width:none}
 @media(pointer:coarse),(max-width:800px){.touch{display:flex;margin:8px 0}.floor{grid-template-columns:repeat(2,1fr);gap:22px 10px}.skirt{font-size:10px}nav b{letter-spacing:0}.cab{max-width:min(100%,85svh)}}
 @media(max-width:600px){main{padding:0 3vw}nav,.links,.modes,#hud{font-size:12px}button{padding:7px}.links{gap:8px 12px}nav b{font-size:11px}.cab nav b{font-size:14px}.machine strong{font-size:clamp(10px,3vw,16px)}.screen{border-width:3px}#task{font-size:13px}}
 @media(orientation:landscape) and (max-height:520px){.cab{max-width:100%}.cab nav,.modes,#hud{font-size:11px;padding:0}.glass{width:calc((100svh - 92px)*1.333);margin:auto}.touch{position:absolute;inset:40% 2% auto;display:grid;grid-template-columns:10vw 10vw 1fr 10vw 10vw;pointer-events:none}.touch button{pointer-events:auto}.touch button:nth-child(3){grid-column:1}.touch button:nth-child(5){grid-column:4;grid-row:1}.touch button:nth-child(6){grid-column:5;grid-row:1}}
+.breaker{text-align:center}
+.board{display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(78vw,54svh,480px);margin:24px auto;gap:2px}
+.board button{aspect-ratio:1;position:relative;padding:0;line-height:1;color:#988cb6;font-size:calc(min(78vw,54svh,480px) / var(--n) * .83)}
+.board button:first-child:before,.board button:last-child:after{position:absolute;top:28%;color:var(--gold);font-size:45%;content:'→'}
+.board button:first-child:before{right:103%}
+.board button:last-child:after{left:103%}
+.board button:disabled{color:#e45470;background:#36172a}
+.board .cursor{outline:2px solid var(--gold);z-index:1}
+.board .live,.bulbs{color:#63fff1;text-shadow:0 0 14px currentColor}
+.links [aria-current]{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+.touch [data-key=a],.touch [data-key=b]{color:var(--ink);background:#42315c}
+.touch [data-key=a]{margin-left:4%}
+.touch [data-key]:active{color:#13091d;background:var(--ink)}
+.alt .machine{filter:hue-rotate(-38deg)}
+.alt .screen{filter:hue-rotate(38deg)}
+.late .machine{box-shadow:0 10px 22px color-mix(in srgb,var(--ink) 23%,transparent)}

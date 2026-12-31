@@ -133,7 +133,7 @@
 
     /** Play a named preset immediately. Silently no-ops if unsupported/muted. */
     play: function (name) {
-      if (muted) return;
+      if (muted || !unlocked) return;
       ensureCtx();
       if (!ctx) return;
       var fn = PRESETS[name];
@@ -142,7 +142,7 @@
 
     /** Bespoke one-off tone for games that need something the presets don't cover. */
     tone: function (opts) {
-      if (muted) return;
+      if (muted || !unlocked) return;
       ensureCtx();
       if (!ctx) return;
       opts = opts || {};

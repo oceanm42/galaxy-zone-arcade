@@ -2,6 +2,12 @@
 function cabinet(m){
   let mode=p.modes[m.slug]||'after', run, attract, acc=0, elapsed=0;
   const game=GZ.games.get(m.slug), aim=m.touchLayout==='aim-tap';
+  const layout=m.touchLayout;
+  const keys=aim?[]:m.number===8?['up','down','a']:layout.startsWith('lr-a')?
+    ['left','right','a']:['left','up','down','right'];
+  if(!aim&&![1,5,12].includes(m.number)&&!keys.includes('a'))keys.push('a');
+  if(layout.endsWith('ab'))keys.push('b');
+  const symbol={left:'◀',up:'▲',down:'▼',right:'▶',a:'A',b:'B'};
   main.style.setProperty('--ink',m.accent);
   main.innerHTML=`<section class="cab">
     <nav><a href="#floor">← Floor</a><b>${m.title}</b><button id="fullscreen">Expand</button></nav>
@@ -9,11 +15,11 @@ function cabinet(m){
     <button id="pause">Play</button><button id="retry">Retry</button></div>
     <div id="hud"></div>
     <div class="glass ${p.crt?'crt':''}"><canvas width="800" height="600"></canvas><strong id="overlay"></strong></div>
-    <div class="touch">${(aim?[]:['left','up','down','right','a','b']).map((k,i)=>`<button data-key="${k}">${['◀','▲','▼','▶','A','B'][i]}</button>`).join('')}</div>
+    <div class="touch">${keys.map(k=>`<button data-key="${k}" aria-label="${k}">${symbol[k]}</button>`).join('')}</div>
     <div id="task"></div><p id="tip"></p>
     <details><summary>Controls & service slip</summary><p>${game.controlsHelp.map(pair=>pair.join(' · ')).join('<br>')}</p>
     <p>A = Space / Z • B = Shift / X • P = pause • R = retry • M = mute • Esc = pause / leave. Controller D-pad or left stick, A/B, Start to pause, Back to leave.</p>
-    <p>“${m.note}” — Sal</p></details></section>`;
+    <p>Bench test • ${m.tip}</p><p>“${m.note}” — Sal</p></details></section>`;
   const canvas=$('canvas'),ctx=canvas.getContext('2d'),input=GZ.Input;
   input.attach(canvas,lifetime.signal);
   $('details').ontoggle=e=>{
@@ -27,7 +33,7 @@ function cabinet(m){
   }
   function display(){
     const phase=run?.phase||'ready';
-    const label={ready:'PRESS SPACE / TAP TO START',playing:'',paused:'PAUSED • TAP TO RESUME',gameover:'GAME OVER • PLAY AGAIN'}[phase];
+    const label={ready:'SPACE / TAP TO START',playing:'',paused:'PAUSED • TAP TO RESUME',gameover:'GAME OVER • PLAY AGAIN'}[phase];
     const values={score:run?.score||0,lives:run?.lives||0,level:run?.level||1};
     const texts={'#overlay':label,'#pause':phase==='playing'?'Pause':'Play',
       '#hud':game.hud.map(k=>k.toUpperCase()+' '+values[k]).join('   ')+'   BEST '+(p.scores[m.slug+'-'+mode]||0),
@@ -54,7 +60,7 @@ function cabinet(m){
   $('#retry').onclick=start;$('#pause').onclick=toggle;
   for(const k of ['classic','after'])$('#'+k).onclick=e=>{select(k);e.target.blur()};
   for(const b of all('[data-key]')){
-    b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(!run||run.phase!=='playing')toggle();input._virtualPress(b.dataset.key)};
+    b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(!run||run.phase!=='playing'){toggle();return}input._virtualPress(b.dataset.key)};
     b.onlostpointercapture=()=>input._virtualRelease(b.dataset.key);
   }
   if(m.touchLayout==='swipe'){

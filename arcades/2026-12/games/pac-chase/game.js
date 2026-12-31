@@ -267,16 +267,17 @@
     S.grid = buildGrid();
     S.gates = [];
     if(g.night){
-      // Cut through thin partitions only. Original routes always stay open.
-      for(let r=2;r<ROWS-2;r++) for(let c=2;c<COLS-2;c++){
-        if(S.grid[r][c]!=='#')continue;
-        const tunnel = (S.grid[r-1][c]==='.' && S.grid[r+1][c]==='.') ||
-                       (S.grid[r][c-1]==='.' && S.grid[r][c+1]==='.');
-        if(!tunnel)continue;
-        const slot=(r*3+c+g.level)%6;
-        if(!slot)S.grid[r][c]=' ';
-        if(slot===2)S.gates.push({r,c});
-      }
+      // Each cut joins two existing corridors. Keep one alternating door per cut.
+      const cuts=[[1,13,0,1],[6,4,1,0],[6,23,1,0],[9,11,1,0],
+                  [9,16,1,0],[18,11,1,0],[18,16,1,0],[20,13,0,1],
+                  [24,5,1,0],[24,22,1,0],[27,9,1,0],[27,18,1,0]];
+      cuts.forEach(([r,c,dy,dx],i)=>{
+        const slot=(i+g.level)%4;
+        if(slot===0)return;
+        S.grid[r+dy][c+dx]=' ';
+        if(slot===1)S.grid[r][c]=' ';
+        else S.gates.push({r,c});
+      });
     }
     S.dotsRemaining = countDots(S.grid);
     S.totalDotsThisLevel = S.dotsRemaining;

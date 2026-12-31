@@ -13,6 +13,7 @@ function route(){
   GZ.Input._reset();GZ.FX.reset();GZ.bank=0;
   const hash=location.hash.slice(1), m=catalog.find(x=>x.slug===hash);
   document.body.className=[p.reduce?'still':'',p.palette&&p.stamps.length>=4?'alt':'',p.stamps.length>=12?'late':''].join(' ');
+  main.classList.remove('expanded');main.style.removeProperty('--ink');
   main.innerHTML='';window.scrollTo(0,0);
   if(m&&(!m.isNew||p.revealed)){
     lastCabinet=m.slug;GZ.bank=m.number;scene=cabinet(m);
@@ -23,11 +24,12 @@ function route(){
 function button(key){
   if(scene.key?.(key))return;
   if(key==='back'){location.hash='';return}
-  if(key==='a'){document.activeElement?.click();return}
+  if(key==='a'){(document.activeElement===document.body?$('.machine')||$('article button'):document.activeElement)?.click();return}
   const list=all('a,button,summary,input,select').filter(e=>e.getClientRects().length&&!e.disabled);
   const active=document.activeElement;
   const i=list.indexOf(active);
   if(!list.length)return;
+  if((i===-1||active===document.body)&&$('.machine')){$('.machine').focus();return}
   const step=['left','up'].includes(key)?-1:1;
   let next=list[(i+step+list.length)%list.length];
   if(active.matches('.machine')&&['up','down'].includes(key)){
@@ -59,9 +61,9 @@ addEventListener('pointerdown',ambient);addEventListener('keydown',ambient);
 addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.code==='Escape'){e.preventDefault();button('back');return}
-  if(e.target.matches('input,select'))return;
+  if(e.target.matches?.('input,select'))return;
   if(!scene.game&&e.key.startsWith('Arrow')){e.preventDefault();button(e.key.slice(5).toLowerCase())}
-  if(!scene.game&&['Space','Enter'].includes(e.code)&&scene.key){e.preventDefault();button('a')}
+  if(!scene.game&&['Space','Enter'].includes(e.code)&&scene.key&&!e.target.matches?.('a,#again,#hold')){e.preventDefault();button('a')}
   if(e.code==='KeyM'){toast(GZ.Audio.toggleMuted()?'Sound off':'Sound on');if(scene.game&&GZ.Audio.rain)GZ.Audio.rain.gain.value=0}
 });
 addEventListener('click',e=>{if(e.target.closest('button,a,summary'))GZ.Audio.play('click')});

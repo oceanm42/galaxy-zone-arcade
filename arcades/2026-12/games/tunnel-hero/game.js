@@ -137,11 +137,17 @@
       S.rocks.push({ row: ROCK_SPOTS[k][0], col: ROCK_SPOTS[k][1], state: 'idle', timer: 0, startRow: ROCK_SPOTS[k][0] });
     }
     S.rocksDropped = 0;
+    // Buried gas pockets propagate the blast into adjacent dirt.
+    S.pockets=[];
     S.gems=[];
     if(g.night)for(let r=3;r<=13;r+=2){
       let c=(r*7+S.levelNum)%17+1;
       while(rockAt(S,r,c))c=(c+1)%COLS;
       S.gems.push({r,c});
+      for(let j=1;j<=3;j++){
+        const x=c+(c<10?j:-j);
+        if(!rockAt(S,r,x))S.pockets.push({r,c:x});
+      }
     }
     S.veg = null;
     S.levelTime = 0;
@@ -212,6 +218,15 @@
         if(r!==P.row||c!==P.col)return true;
         for(let y=r-1;y<=r+1;y++)for(let x=c-1;x<=c+1;x++){
           if(inBounds(y,x)&&!rockAt(S,y,x))carve(g,y,x);
+        }
+        const front=[{r,c}];
+        while(front.length){
+          const tile=front.shift();
+          S.pockets=S.pockets.filter(pocket=>{
+            if(Math.abs(tile.r-pocket.r)+Math.abs(tile.c-pocket.c)>1)return true;
+            carve(g,pocket.r,pocket.c);front.push(pocket);
+            g.fx.burst(cx(pocket.c),cy(pocket.r),{color:'#ff9850',count:8});return false;
+          });
         }
         g.addScore(350);g.progress(g.count+1);g.audio.play('explode');
         g.fx.burst(cx(c),cy(r),{color:'#ffdf78',count:24});return false;
@@ -814,6 +829,8 @@
     render: function (g, ctx) {
       var S = g.state;
       drawWorld(ctx, S, g);
+      ctx.fillStyle='#ffb157';
+      for(const {r,c} of S.pockets)ctx.fillRect(cx(c)-3,cy(r)-3,6,6);
       S.gems.forEach(({r,c})=>g.sprite(ctx,cx(c),cy(r),3));
       drawRocks(ctx, S);
       drawVeg(ctx, S, g);

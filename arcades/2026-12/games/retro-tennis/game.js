@@ -253,6 +253,10 @@
     render: function (g, ctx) {
       var S = g.state;
 
+      ctx.save();
+      ctx.globalAlpha=.22;
+      g.sprite(ctx,400,492,9);
+      ctx.restore();
       // center dashed line
       ctx.save();
       ctx.strokeStyle = 'rgba(234, 246, 255, 0.25)';

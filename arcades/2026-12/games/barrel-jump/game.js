@@ -526,14 +526,8 @@
     ctx.restore();
   }
 
-  function drawBarrel(ctx, x, y) {
-    ctx.save();
-    ctx.fillStyle = '#8b5a2b';
-    ctx.beginPath(); ctx.ellipse(x, y - 8, 13, 12, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#3a2410'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.ellipse(x, y - 12, 13, 4, 0, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(x, y - 4, 13, 4, 0, 0, Math.PI * 2); ctx.stroke();
-    ctx.restore();
+  function drawBarrel(g, ctx, x, y) {
+    g.sprite(ctx,x,y-10,3);
   }
 
   function drawPlayer(g, ctx) {
@@ -625,7 +619,7 @@
       }
 
       // barrels
-      for (var b = 0; b < S.barrels.length; b++) drawBarrel(ctx, S.barrels[b].x, S.barrels[b].y);
+      for (var b = 0; b < S.barrels.length; b++) drawBarrel(g, ctx, S.barrels[b].x, S.barrels[b].y);
 
       // fireball
       if (S.fireball) {
