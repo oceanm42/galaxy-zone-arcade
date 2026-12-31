@@ -20,10 +20,22 @@ locations. (Location No. 2 was built in the ES-modules era; its copy here was
 converted to classic scripts so it runs from `file://` like the others.)
 Prefer a local server? `./start.sh` serves it all on http://localhost:8080.
 
+## Switch versions
+
+Choose **Switch Arcade** beside the back link to play the same game in
+another build. A check marks your current arcade. Switching opens the selected
+version in the same tab and ends the current run. Each arcade keeps its own
+scores and settings. Games unique to one build omit the button.
+
+Keep the shared `arcade-switcher.js` and `arcade-switcher.css` at the site
+root. Run `node tests/arcade-switcher.cjs` with Node 22+ and Chrome to check
+all destinations and exercise keyboard and touch navigation. Set `CHROME`
+to the browser executable if it isn't in the standard macOS location.
+
 ## What's in each arcade
 
 - **No. 1 (2025)** — the original 15 games, one afternoon of vibe coding.
-  Preserved exactly as the master branch shipped it.
+  Original gameplay with shared version navigation.
 - **No. 2 (2026-03)** — 15 rebuilt games plus something locked in the back
   room, on an early shared engine. Preserved as built.
 - **No. 3 (2026-07)** — the full remodel: 16 cabinets on one engine
