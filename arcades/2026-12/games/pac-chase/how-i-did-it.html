@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Did It: Pac-Chase | Sal's Galaxy Zone Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/arcade.css">
+</head>
+<body>
+  <article class="gz-story">
+    <h1>How I Did It: Pac-Chase</h1>
+    <p class="gz-story-byline">by Sal, Galaxy Zone Arcade</p>
+
+    <h2>Sal remembers the original cabinet</h2>
+    <p>A bus driver named Lorraine used to park the number 14 out front and run in on her layover. Six minutes, one quarter. She never finished a board in her life. She'd get down to four dots, look at the clock, let go of the stick and walk out while the ghosts were still coming. I asked her once if it bothered her. She said, "Sal, somebody's waiting at Burnside."</p>
+
+    <h2>What the next level changed</h2>
+    <p>The summer version got the ghosts' manners right and the ghosts themselves wrong. They were little bells with eyes. Now the red one has eyebrows and the pink one has a bow, and when the shy one gets close to you, he blushes.</p>
+    <p>I also had them read up on the timing. How fast you go on the first board, how fast on the fifth, how long the ghosts stay blue, which one leaves the house and when. It turns out there was a table for all of that. And corners. If you lean into a turn early you cut it, and a ghost can't. That's not a trick somebody added. That's how you were always supposed to get away.</p>
+    <p>Classic is the one board, forever, faster. Remix has five new ones, including a boiler room, and a button that shoots you straight through a ghost. The fifth board has just one ghost to worry about. He's wearing a crown. You'll want to eat something first.</p>
+
+    <h2>The spell that did it</h2>
+    <div class="gz-prompt-box">I want the real timetable this time. Not close. The real one.
+Ghosts go home, ghosts come hunting, red one gets mean when
+the dots run low. Let me cut corners. Give every ghost a face
+my wife could tell apart from across the room.
+Then a second version with new boards, and a way to get
+through a ghost if I'm quick and a little stupid. Reward
+stupid. And on the fifth board I want one ghost so big the
+hallway is not going to help me.</div>
+
+    <h2>Under the hood</h2>
+    <ul>
+      <li>Each ghost picks a square to walk to and takes whichever turn looks shorter. The pink one aims four squares in front of you, except when you're heading up, when the old arithmetic slipped and it aims off to the left. We kept the slip.</li>
+      <li>Eyes don't guess their way home. Every board gets a map of how many steps it is to the front door from anywhere, and the eyes just walk downhill.</li>
+      <li>Before the big fella reaches down a hallway, the exact squares he's going to fill blink at you for a little over a second. If you're standing in one when it stops blinking, that's a decision you made.</li>
+      <li>The machine plays itself by flooding the maze like a basement. Any square the water reaches before a ghost does is a square it's willing to stand on. When it hasn't eaten in a while it gets braver. Same as me.</li>
+    </ul>
+    <p>I finished that first board for Lorraine, by the way. All the dots. Took me three tries and I missed a phone call.</p>
+
+    <div class="gz-back-links">
+      <a href="index.html">Play it</a>
+      <a href="../../index.html">Arcade</a>
+    </div>
+  </article>
+</body>
+</html>
