@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sal's Galaxy Zone — Three Locations</title>
+  <title>Sal's Galaxy Zone — Four Locations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -50,11 +50,17 @@
     .street {
       margin-top: 3rem;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 1.6rem;
       align-items: stretch;
     }
-    @media (max-width: 900px) { .street { grid-template-columns: 1fr; max-width: 460px; margin-left: auto; margin-right: auto; } }
+    .night { border-color:#ffad50; box-shadow:0 0 30px #ff824039; background:linear-gradient(#351532,#160d26 72%,#442342); }
+    .night .door { width:70%; background:radial-gradient(ellipse 14px 34px at 20% 93%,#0d091b 95%,transparent),radial-gradient(ellipse 12px 29px at 76% 95%,#100820 95%,transparent),repeating-linear-gradient(115deg,#fff2 0 1px,transparent 2px 12px),linear-gradient(#471549,#f86); }
+    .night .door:after { color:white; background:#251331; padding:8px; }
+    .night h2 { animation:hum 1.8s infinite; color:#ffe37e; text-shadow:0 0 12px coral; }
+    @media (prefers-reduced-motion:reduce){.night h2{animation:none}}
+    @media (max-width: 1080px){.street{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width: 600px) { .street { grid-template-columns: 1fr; max-width: 460px; margin-left: auto; margin-right: auto; } }
 
     .store {
       display: block;
@@ -134,7 +140,7 @@
   <div class="wrap">
     <header>
       <h1 class="sign">SAL'S GALAXY ZONE</h1>
-      <p class="tagline">Three locations. One keeper of the high score.<br>Pick a door and step inside — every arcade still runs.</p>
+      <p class="tagline">Four locations. One keeper of the high score.<br>Pick a door and step inside — every arcade still runs.</p>
     </header>
 
     <main class="street" aria-label="Arcade locations">
@@ -171,7 +177,7 @@
         <div class="marquee">
           <div class="era">JUL 2026 &middot; LOCATION No. 3</div>
           <h2>The Remodel</h2>
-          <span class="badge">&#9733; FLAGSHIP</span>
+
         </div>
         <div class="door"></div>
         <div class="plaque">
@@ -180,6 +186,16 @@
         </div>
       </a>
 
+      <a class="store night" href="arcades/2026-12/index.html" style="--store-accent:#ffb355">
+        <div class="awning"></div>
+        <div class="marquee">
+          <div class="era">DEC 2026 &middot; LOCATION No. 4</div>
+          <h2>After Hours</h2>
+          <span class="badge">&#9733; FLAGSHIP</span>
+        </div>
+        <div class="door"></div>
+        <div class="plaque">16 machines &middot; 32 ways to play<br>Built with <span class="model">Astra 6.3</span></div>
+      </a>
     </main>
 
     <footer>
