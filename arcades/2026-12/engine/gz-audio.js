@@ -30,6 +30,7 @@
     if (unlocked && ctx?.state==="running") return;
     unlocked = true;
     ensureCtx();
+    GZ.Music.unlock(ctx);
     if (ctx && ctx.state === 'suspended') ctx.resume().catch(()=>{});
   }
 
@@ -127,9 +128,9 @@
         muted = !!(GZ.Scores && GZ.Scores.isMuted && GZ.Scores.isMuted());
       } catch (e) { muted = false; }
       ensureCtx();
-      window.addEventListener('pointerdown', unlock, { once: true, passive: true });
-      window.addEventListener('keydown', unlock, { once: true });
     },
+
+    unlock,
 
     /** Play a named preset immediately. Silently no-ops if unsupported/muted. */
     play: function (name) {
@@ -158,6 +159,7 @@
       this.mix();
     },
     mix(){
+      GZ.Music.mix();
       if(masterGain)masterGain.gain.value=muted?0:GZ.data.volume;
       if(this.rain)this.rain.gain.value=muted||GZ.bank?0:GZ.data.rain*.12;
     },

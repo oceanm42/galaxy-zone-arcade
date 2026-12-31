@@ -17,10 +17,11 @@ function demo(m,mode,canvas){
   };
 }
 function floor(hash){
+  GZ.Music.cue('floor');
   const count=p.stamps.length, revealed=m=>!m.isNew||p.revealed;
   main.innerHTML=`
     <nav><a href="../../index.html">← All locations</a><b>GZ / 04 &nbsp; PORTLAND, OR</b>
-      <a href="#card">★ ${count}/16</a><a href="#settings">Settings</a></nav>
+      <a href="#card">★ ${count}/16</a><button id="musicToggle"></button><a href="#settings">Settings</a></nav>
     <header><canvas width="480" height="120"></canvas><div><small>SAL’S GALAXY ZONE &nbsp; ★ &nbsp; DEC 2026</small>
     <h1>AFTER HOURS</h1><small>16 MACHINES &nbsp; • &nbsp; FREE PLAY</small></div></header>
     <section class="links"><a href="#floor">Arcade floor</a><a href="#directory">Directory</a><a href="#card">Punch card</a><a href="#wall">Score wall</a><a href="#story">Sal’s story</a>
@@ -103,7 +104,7 @@ function floor(hash){
 }
 function settings(el){
   el.innerHTML='<h2>Operator settings</h2>'+
-    Object.entries({volume:'Effects',rain:'Rain',dead:'Stick dead zone',muted:'Mute all',crt:'CRT glass',reduce:'Reduce motion',flash:'Reduce flashes',palette:'Sunset paint • 4 stamps'}).map(([k,label])=>
+    Object.entries({volume:'Effects',music:'Music volume',musicMuted:'Mute music',rain:'Rain',dead:'Stick dead zone',muted:'Mute all',crt:'CRT glass',reduce:'Reduce motion',flash:'Reduce flashes',palette:'Sunset paint • 4 stamps'}).map(([k,label])=>
     `<label>${label}<input id="${k}" ${typeof p[k]==='boolean'?'type="checkbox" '+(p[k]?'checked':''):'type="range" min="0" max="'+(k==='dead'?.85:1)+'" step=".05" value="'+p[k]+'"'} ${k==='palette'&&p.stamps.length<4?'disabled':''}></label>`).join('')+
     '<p>Arrow keys always work. Choose additional letter keys below. Reload to apply.</p>'+
     ['up','left','down','right','a','b'].map((a,i)=>`<label>${a.toUpperCase()}<select data-action="${a}">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].filter(c=>!'MPR'.includes(c)).map(c=>`<option ${(p.keys[a]||'Key'+'WASDZX'[i])==='Key'+c?'selected':''}>${c}</option>`).join('')}</select></label>`).join('')+
@@ -111,7 +112,7 @@ function settings(el){
   all('input:not([type=file])').forEach(e=>e.oninput=()=>{
     if(e.id==='muted')GZ.Audio.toggleMuted();
     else p[e.id]=e.type==='checkbox'?e.checked:+e.value;
-    GZ.Audio.mix();GZ.save();
+    GZ.Audio.mix();GZ.save();musicLabel();
     if(['reduce','palette'].includes(e.id))route();
   });
   $('#apply').onclick=()=>{
@@ -129,6 +130,7 @@ function settings(el){
       const save=GZ.validate(JSON.parse(await e.target.files[0].text()));
       if(confirm('Replace your local punch card, settings and scores?')){
         for(const k of Object.keys(p))p[k]=save[k];
+        if(GZ.Audio.muted!==p.muted)GZ.Audio.toggleMuted();
         GZ.save();route();toast('Card loaded. Reload for new key bindings.');
       }
     }catch{toast('Could not read this card. Your data is unchanged.')}

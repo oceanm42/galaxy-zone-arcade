@@ -20,12 +20,22 @@ function smoke(){
         $('#'+mode).click();
         button('a');scene.tick(.1,1);
         check(!$('#overlay').textContent,'start '+m.slug);
+        check(GZ.Music.selected==='cabinet-'+m.number,'theme '+m.slug);
         scene.pause();check($('#overlay').textContent.includes('PAUSED'),'pause');
         $('#pause').click();scene.tick(.1,2);
         $('#retry').click();scene.tick(.1,3);
         check(p.modes[m.slug]===mode,'mode');
       }
     }
+    const bossGame=GZ.games.get(catalog[1].slug);
+    const originalUpdate=bossGame.update;
+    visit(catalog[1].slug);$('#after').click();$('#pause').click();
+    bossGame.update=g=>{g.state.armor--;g.progress(6-g.state.armor)};
+    scene.tick(1/60,0);
+    check(GZ.Music.selected==='battle','boss entrance');
+    for(let i=0;i<5;i++)scene.tick(1/60,0);
+    check(GZ.Music.selected==='cabinet-2','boss defeated');
+    bossGame.update=originalUpdate;
     visit('floor');
     const controls=Array.from({length:16},()=>({pressed:false}));
     Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[{mapping:'standard',buttons:controls,axes:[0,0]}]});
@@ -53,6 +63,7 @@ function smoke(){
       $('#hold').click();scene.tick(60,60);button('a');
       check($('.board'),'retry panel');
       for(let level=0;level<3;level++){
+        check(GZ.Music.selected==='finale-'+(level+1),'stage music');
         const solved=panel(level);
         for(let i=0;i<solved.length;i++){
           if(!solved[i]||i%3===2)continue;
@@ -61,6 +72,7 @@ function smoke(){
           if(!b.isConnected)break;
         }
       }
+      check(GZ.Music.selected==='victory','closing music');
       check(p.endings.includes(total===8?'lit':'gold'),'ending '+total);
     }
     visit('floor');document.title='PASS';

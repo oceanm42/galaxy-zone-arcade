@@ -16,7 +16,7 @@ complete, self-contained era of the site (never cross-link assets between them):
   2025, remodeled 2026). Preserve this location as shipped.
 - `arcades/2026-12/` — **After Hours, the active flagship**. Read its README
   before editing. One classic-script host runs all cabinets and the floor via
-  hash routes. Keep saves under `gza.v3`. Run both December test scripts.
+  hash routes. Keep saves under `gza.v3`. Run all three December test scripts.
   Keep the delivery and midnight surprises out of public documentation.
   Keep the file-URL, game isolation and release rules below.
 

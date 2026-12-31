@@ -8,6 +8,15 @@ function toast(text){
   timer=setTimeout(()=>$('#toast').textContent='',3400);
 }
 function title(m){return m.isNew&&!p.revealed?'Special delivery':m.title}
+function musicLabel(){
+  const b=$('#musicToggle');
+  if(!b)return;
+  const ready=GZ.Music.unlocked;
+  b.dataset.start=String(!ready&&!p.musicMuted);
+  b.textContent=p.musicMuted?'♪ Off':ready?'♪ On':'♪ Play';
+  b.setAttribute('aria-label',p.musicMuted?'Enable music':ready?'Mute music':'Play music');
+  b.title=b.getAttribute('aria-label');
+}
 function route(){
   lifetime?.abort();GZ.Audio.clear();lifetime=new AbortController();
   GZ.Input._reset();GZ.FX.reset();GZ.bank=0;
@@ -21,6 +30,14 @@ function route(){
     lastCabinet=m.slug;GZ.bank=m.number;scene=cabinet(m);
   }else if(hash==='bench'&&p.stamps.length>=8)scene=breaker();
   else scene=floor(hash);
+  if($('#musicToggle')){
+    musicLabel();
+    $('#musicToggle').onclick=e=>{
+      if(e.currentTarget.dataset.start!=='true')p.musicMuted=!p.musicMuted;
+      if($('#musicMuted'))$('#musicMuted').checked=p.musicMuted;
+      GZ.save();GZ.Music.mix();musicLabel();e.target.blur();
+    };
+  }
   if(GZ.Audio.rain)GZ.Audio.rain.gain.value=p.muted||scene.game?0:p.rain*.12;
 }
 function button(key){
@@ -58,7 +75,11 @@ function frame(ms){
   pad();scene.tick?.(dt,ms/1000);requestAnimationFrame(frame);
 }
 GZ.Audio.init();
-function ambient(){if(!scene.game)GZ.Audio.ambient()}
+function ambient(e){
+  GZ.Audio.unlock();
+  if(!scene.game)GZ.Audio.ambient();
+  if(e.target!==$('#musicToggle'))musicLabel();
+}
 addEventListener('pointerdown',ambient);addEventListener('keydown',ambient);
 addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
@@ -66,10 +87,10 @@ addEventListener('keydown',e=>{
   if(e.target.matches?.('input,select'))return;
   if(!scene.game&&e.key.startsWith('Arrow')){e.preventDefault();button(e.key.slice(5).toLowerCase())}
   if(!scene.game&&['Space','Enter'].includes(e.code)&&scene.key&&!e.target.matches?.('a,#again,#hold')){e.preventDefault();button('a')}
-  if(e.code==='KeyM'){toast(GZ.Audio.toggleMuted()?'Sound off':'Sound on');if(scene.game&&GZ.Audio.rain)GZ.Audio.rain.gain.value=0}
+  if(e.code==='KeyM'){toast(GZ.Audio.toggleMuted()?'Sound off':'Sound on');if($('#muted'))$('#muted').checked=p.muted;if(scene.game&&GZ.Audio.rain)GZ.Audio.rain.gain.value=0}
 });
-addEventListener('click',e=>{if(e.target.closest('button,a,summary'))GZ.Audio.play('click')});
+addEventListener('click',e=>{if(e.isTrusted)GZ.Audio.unlock();if(e.target.closest('button,a,summary'))GZ.Audio.play('click')});
 addEventListener('hashchange',route);
 for(const event of ['blur','gamepaddisconnected','pagehide'])addEventListener(event,()=>scene.pause?.());
-document.addEventListener('visibilitychange',()=>{if(document.hidden)scene.pause?.()});
+document.addEventListener('visibilitychange',()=>{GZ.Music.mix();if(document.hidden)scene.pause?.()});
 route();requestAnimationFrame(frame);

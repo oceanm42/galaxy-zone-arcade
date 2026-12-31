@@ -10,7 +10,7 @@ function cabinet(m){
   const symbol={left:'◀',up:'▲',down:'▼',right:'▶',a:'A',b:'B'};
   main.style.setProperty('--ink',m.accent);
   main.innerHTML=`<section class="cab">
-    <nav><a href="#floor">← Floor</a><b>${m.title}</b><button id="fullscreen">Expand</button></nav>
+    <nav><a href="#floor">← Floor</a><b>${m.title}</b><button id="musicToggle"></button><button id="fullscreen">Expand</button></nav>
     <div class="modes"><button id="after">After Hours</button><button id="classic">Classic</button>
     <button id="pause">Play</button><button id="retry">Retry</button></div>
     <div id="hud"></div>
@@ -25,7 +25,16 @@ function cabinet(m){
   $('details').ontoggle=e=>{
     if(e.target.open){pause();if(!p.notes.includes(m.slug)){p.notes.push(m.slug);GZ.save();toast('Service slip collected')}}
   };
+  const theme='cabinet-'+m.number;
+  function playTheme(){
+    // Switch on the first hit, then return to the cabinet loop on defeat.
+    const s=run.state;
+    const boss=run.night && run.count>0 && (s.armor>0||s.commander>0||s.queen>0);
+    const cue=run.phase==='gameover'?null:boss?'battle':theme;
+    if(GZ.Music.selected!==cue)GZ.Music.cue(cue);
+  }
   function select(next){
+    GZ.Music.cue(theme);
     if(run)GZ.Audio.clear();
     mode=next;p.modes[m.slug]=mode;GZ.save();run=null;input._reset();GZ.FX.reset();
     for(const k of ['after','classic'])$('#'+k).setAttribute('aria-pressed',k===mode);
@@ -53,13 +62,13 @@ function cabinet(m){
         $('#task').after(link);
       }
     });
-    run.reset();display();
+    run.reset();GZ.Music.cue(theme);display();
   }
-  function pause(){input._reset();if(run?.phase==='playing'){run.phase='paused';GZ.Audio.play('pause');display()}}
+  function pause(){input._reset();if(run?.phase==='playing'){run.phase='paused';GZ.Music.pause();GZ.Audio.play('pause');display()}}
   function toggle(){
     document.activeElement?.blur();
     if(run?.phase==='playing')pause();
-    else if(run?.phase==='paused'){input._reset();run.phase='playing';GZ.Audio.play('resume');display()}
+    else if(run?.phase==='paused'){input._reset();run.phase='playing';GZ.Music.cue(GZ.Music.selected);GZ.Audio.play('resume');display()}
     else start();
   }
   $('#fullscreen').onclick=async()=>{
@@ -104,6 +113,6 @@ function cabinet(m){
     while(acc>=1/60&&run.phase==='playing'){
       input._beginStep(true);run.step();acc-=1/60;
     }
-    run.paint(ctx);display();
+    playTheme();run.paint(ctx);display();
   }};
 }

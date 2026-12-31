@@ -28,6 +28,21 @@ and a file URL may have separate storage. If storage is unavailable,
 keep the page open and export before closing or reloading. Imports replace
 this edition's card, settings and scores after confirmation.
 
+## Soundtrack
+
+Choose **♪ Play** to hear the entrance theme, or interact with the arcade to
+start sound. The entrance leads into a repeating floor theme. Each cabinet
+has its own 24-second loop in both modes. The first hit on a boss switches
+to the battle theme. Pausing preserves the current position.
+
+Use the ♪ button to toggle music alone, or M for all sound. Settings stores
+separate levels for music, effects and rain. Existing December cards start
+with music at 35%.
+
+The instrumental cues were generated with Sound and edited for the game.
+Each file in `music/` wraps one MP3 in a local script so the Web Audio
+mixer can decode it on demand even when running from disk.
+
 ## Engine notes
 
 The single HTML host loads the manifest and engine, then registers each
@@ -49,11 +64,12 @@ From the project root run the following with modern Node.
 ```sh
 node arcades/2026-12/tests/check.cjs
 node arcades/2026-12/tests/browser.cjs
+node arcades/2026-12/tests/music.cjs
 ```
 
 The first suite runs seeded simulations and targeted gameplay and persistence
 checks. The second uses temporary local Chrome profiles to exercise the UI,
-all mode switches and both reward paths with simulated cards. Set `CHROME`
+all mode switches and both reward paths with simulated cards. The music test checks all cues in a muted Chrome profile, including pause, resume and transitions. Set `CHROME`
 to the browser executable outside the default macOS location.
 
 For playtesting, hard refresh with Cmd+Shift+R. Check fresh profiles and

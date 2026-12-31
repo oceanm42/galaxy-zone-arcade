@@ -31,6 +31,7 @@ function power(cells,n){
   return {live};
 }
 function breaker(){
+  GZ.Music.cue('finale-1');
   let level=0,phase='intro',time=0,cells=[],n,selected,overload=false;
   main.innerHTML='<nav><a href="#floor">← Floor</a><b>12:00 AM</b></nav><article class="breaker"></article>';
   const el=$('article');
@@ -54,6 +55,7 @@ function breaker(){
   GZ.Audio.play('warp');
   message('<h2>The Last Breaker</h2><p>“Well, that’s new.” Sal clicks on a flashlight.</p><p>Connect the left feed at the top to the right outlet at the bottom. Rotate the wires by tapping or using arrows and Space. Red fuses cost three seconds on contact. Restore all three banks.</p>','Switch on',begin);
   function begin(){
+    GZ.Music.cue('finale-'+(level+1));
     el.classList.remove('blackout');
     phase='live';time=55+level*15;overload=false;
     n=diagrams[level][0];selected=0;
@@ -83,7 +85,7 @@ function breaker(){
       if(level<3){begin();return}
       const gold=p.stamps.length===16, ending=gold?'gold':'lit';
       if(!p.endings.includes(ending))p.endings.push(ending);
-      GZ.save();phase='end';
+      GZ.save();phase='end';GZ.Music.cue('victory');
       message(`<div class="bulbs">${'✦ '.repeat(16)}</div><h2>${gold?'The golden quarter':'Lights on'}</h2>
         <p>${gold?'Every marquee lights up, right down to the old sign from 1978. Sal presses a golden quarter into your palm. “I saved the first one I earned. Been waiting for somebody who knew all sixteen like I do.”':'One by one, the cabinets hum back to life. “I owe you a game,” says Sal. “Bring me a full card next time.”'}</p>`,
         'Back to the floor',()=>location.hash='floor');
@@ -95,10 +97,10 @@ function breaker(){
     cells[selected]=rotate(cells[selected]);GZ.Audio.play('move');paint();
   }
   function pause(){
-    if(phase==='live'){phase='paused';paint()}
+    if(phase==='live'){phase='paused';GZ.Music.pause();paint()}
   }
   function toggle(){
-    if(phase==='paused'){phase='live';paint()}else pause();
+    if(phase==='paused'){phase='live';GZ.Music.cue('finale-'+(level+1));paint()}else pause();
   }
   on(window,'keydown',e=>{if(e.code==='KeyP')toggle()});
   return {pause,key(k){
@@ -115,6 +117,6 @@ function breaker(){
     if(phase!=='live')return;
     time-=dt;
     $('h2 span').textContent=Math.max(0,Math.ceil(time))+'s';
-    if(time<=0){phase='lost';message('<h2>Breaker tripped</h2><p>Your earlier repairs are safe.</p>','Retry bank',begin)}
+    if(time<=0){phase='lost';GZ.Music.cue(null);message('<h2>Breaker tripped</h2><p>Your earlier repairs are safe.</p>','Retry bank',begin)}
   }};
 }
