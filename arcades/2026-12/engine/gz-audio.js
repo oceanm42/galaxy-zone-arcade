@@ -27,10 +27,10 @@
   }
 
   function unlock() {
-    if (unlocked) return;
+    if (unlocked && ctx?.state==="running") return;
     unlocked = true;
     ensureCtx();
-    if (ctx && ctx.state === 'suspended') ctx.resume();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(()=>{});
   }
 
   function getNoiseBuffer() {
@@ -149,9 +149,17 @@
       voice(opts.type || 'sine', opts.freq || 440, ctx.currentTime, opts.dur || 0.15, opts.vol != null ? opts.vol : 0.2, opts.endFreq);
     },
 
+    clear(){
+      // Release scheduled cabinet voices without interrupting the rain loop.
+      if(!ctx)return;
+      masterGain.disconnect();
+      masterGain=ctx.createGain();
+      masterGain.connect(ctx.destination);
+      this.mix();
+    },
     mix(){
       if(masterGain)masterGain.gain.value=muted?0:GZ.data.volume;
-      if(this.rain)this.rain.gain.value=muted?0:GZ.data.rain*.12;
+      if(this.rain)this.rain.gain.value=muted||GZ.bank?0:GZ.data.rain*.12;
     },
     ambient(){
       unlock();

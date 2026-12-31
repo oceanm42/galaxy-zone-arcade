@@ -168,7 +168,7 @@
       var lane = S.lanes[row];
       for (var i = 0; i < lane.entities.length; i++) {
         var e = lane.entities[i];
-        e.x += e.dir * e.speed * dt * (e.type==='car'&&S.raining?.63:1);
+        e.x += e.dir * e.speed * dt * (e.type==='car'&&S.raining ? .63 : 1);
         if (e.dir > 0 && e.x > 800) e.x = -e.width;
         else if (e.dir < 0 && e.x + e.width < 0) e.x = 800;
         if (e.type === 'turtle') {

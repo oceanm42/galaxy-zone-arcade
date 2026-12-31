@@ -34,12 +34,27 @@ function breaker(){
   let level=0,phase='intro',time=0,cells=[],n,selected,overload=false;
   main.innerHTML='<nav><a href="#floor">← Floor</a><b>12:00 AM</b></nav><article class="breaker"></article>';
   const el=$('article');
+  function lights(gold){
+    const room=document.createElement('div');
+    room.className='room'+(gold?' golden':'');
+    room.setAttribute('aria-label','All sixteen cabinets light up');
+    for(const m of catalog){
+      const lamp=document.createElement('i');
+      lamp.style.setProperty('--color',m.accent);
+      lamp.style.animationDelay=(m.number*.09)+'s';
+      room.append(lamp);
+    }
+    el.prepend(room);
+  }
   function message(copy,call,action){
     el.innerHTML=copy+'<button>'+call+'</button>';
     $('article button').onclick=action;
   }
+  el.classList.add('blackout');
+  GZ.Audio.play('warp');
   message('<h2>The Last Breaker</h2><p>“Well, that’s new.” Sal clicks on a flashlight.</p><p>Connect the left feed at the top to the right outlet at the bottom. Rotate the wires by tapping or using arrows and Space. Red fuses cost three seconds on contact. Restore all three banks.</p>','Switch on',begin);
   function begin(){
+    el.classList.remove('blackout');
     phase='live';time=55+level*15;overload=false;
     n=diagrams[level][0];selected=0;
     cells=panel(level).map((b,i)=>i%3===2?b:rotate(b));
@@ -72,6 +87,7 @@ function breaker(){
       message(`<div class="bulbs">${'✦ '.repeat(16)}</div><h2>${gold?'The golden quarter':'Lights on'}</h2>
         <p>${gold?'Every marquee lights up, right down to the old sign from 1978. Sal presses a golden quarter into your palm. “I saved the first one I earned. Been waiting for somebody who knew all sixteen like I do.”':'One by one, the cabinets hum back to life. “I owe you a game,” says Sal. “Bring me a full card next time.”'}</p>`,
         'Back to the floor',()=>location.hash='floor');
+      lights(gold);
     }
   }
   function turn(){

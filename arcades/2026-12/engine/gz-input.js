@@ -104,6 +104,7 @@
      */
     attach: function (canvas, signal) {
       canvasEl = canvas;
+      signal.addEventListener('abort',()=>{canvasEl=null;this._reset()},{once:true});
       window.addEventListener('keydown', onKeyDown, { passive: false, signal });
       window.addEventListener('keyup', onKeyUp, { passive: false, signal });
       canvas.addEventListener('pointerdown', onPointerDown, { passive: false, signal });
@@ -120,7 +121,7 @@
         for (var i = 0; i < codes.length; i++) if (down[codes[i]]) return true;
       }
       if (action === 'a' && overlayMode && down.Enter) return true;
-      return !!virtualDown[action];
+      return !!virtualDown[action] || this.pressed(action);
     },
 
     /** Edge-triggered: true for exactly one update() step per physical press. */

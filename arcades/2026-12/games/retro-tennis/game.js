@@ -74,7 +74,7 @@
       S.aiTargetY = S.ballY + noise + (g.night&&g.count?S.ballVY*.09:0);
     }
     var targetY = S.ballVX > 0 ? S.aiTargetY : 300; // drift to center when the ball is coming from the AI's own hit
-    var speed = AI_BASE_SPEED * (1 - ease)*(g.night&&!g.count?.76:1);
+    var speed = AI_BASE_SPEED * (1 - ease)*(g.night&&!g.count ? .76 : 1);
     var oldY = S.aiY;
     if (S.aiY < targetY - 4) S.aiY = Math.min(targetY, S.aiY + speed * dt);
     else if (S.aiY > targetY + 4) S.aiY = Math.max(targetY, S.aiY - speed * dt);

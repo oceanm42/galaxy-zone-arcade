@@ -61,7 +61,7 @@ GZ.Draw.scenery=function(ctx,m,t,level){
       const d=i%3+1;
       rect((i*173+800-(t*d*4)%800)%800,(i*i*13+n*37)%600,d,d,'#dcecff35');
     }
-    const x=120+(n*89)%560,y=88+(n*67)%285;
+    const x=120+(n*89+level*61)%560,y=88+(n*67+level*37)%285;
     for(let i=-16;i<=16;i++){
       const w=Math.floor(Math.sqrt(256-i*i))*5;
       rect(x-w,y+i*5,w*2,5,i%6===0?'#ac81dc18':m.accent+'0c');

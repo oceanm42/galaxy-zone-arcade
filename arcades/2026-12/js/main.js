@@ -9,9 +9,11 @@ function toast(text){
 }
 function title(m){return m.isNew&&!p.revealed?'Special delivery':m.title}
 function route(){
-  lifetime?.abort();lifetime=new AbortController();
+  lifetime?.abort();GZ.Audio.clear();lifetime=new AbortController();
   GZ.Input._reset();GZ.FX.reset();GZ.bank=0;
-  const hash=location.hash.slice(1), m=catalog.find(x=>x.slug===hash);
+  let hash=location.hash.slice(1);
+  const m=catalog.find(x=>x.slug===hash);
+  if(m?.isNew&&!p.revealed)hash='delivery';
   document.body.className=[p.reduce?'still':'',p.palette&&p.stamps.length>=4?'alt':'',p.stamps.length>=12?'late':''].join(' ');
   main.classList.remove('expanded');main.style.removeProperty('--ink');
   main.innerHTML='';window.scrollTo(0,0);
@@ -40,7 +42,7 @@ function button(key){
 }
 function pad(){
   const controller=Array.from(navigator.getGamepads?.()||[]).find(x=>x?.mapping==='standard');
-  if(!controller){previous={};return}
+  if(!controller){if(Object.keys(previous).length)scene.pause?.();previous={};return}
   const held=i=>controller.buttons[i]?.pressed, [x,y]=controller.axes,d=p.dead;
   const now={left:held(14)||x<-d,right:held(15)||x>d,up:held(12)||y<-d,down:held(13)||y>d,
     a:held(0),b:held(1),start:held(9),back:held(8)};
@@ -59,7 +61,7 @@ GZ.Audio.init();
 function ambient(){if(!scene.game)GZ.Audio.ambient()}
 addEventListener('pointerdown',ambient);addEventListener('keydown',ambient);
 addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
   if(e.code==='Escape'){e.preventDefault();button('back');return}
   if(e.target.matches?.('input,select'))return;
   if(!scene.game&&e.key.startsWith('Arrow')){e.preventDefault();button(e.key.slice(5).toLowerCase())}

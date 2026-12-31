@@ -1,6 +1,6 @@
 # Sal's Galaxy Zone — The Franchise (galaxy3)
 
-Root `index.html` is a landing page with THREE arcade "locations", each a
+Root `index.html` is a landing page with FOUR arcade "locations", each a
 complete, self-contained era of the site (never cross-link assets between them):
 
 - `arcades/2025-08/` — the Aug 2025 original (master branch snapshot; classic
@@ -10,11 +10,19 @@ complete, self-contained era of the site (never cross-link assets between them):
   converted to classic scripts (IIFE-wrapped, lib exports on window, ordered
   script tags) so it runs from file:// — the untouched original stays in
   ~/Projects/galaxy2. Otherwise a museum piece — do not modify gameplay.
-- `arcades/2026-07/` — **the flagship 2026 Remodel** (Claude Fable era): 16
+- `arcades/2026-07/` — **the July 2026 Remodel** (Claude Fable era): 16
   HTML5 canvas games on a shared engine, wrapped in the fiction of Sal "Pixel"
   Martinez (Portland arcade owner, 1978–1995, vibe-coded his arcade back in
-  2025, remodeled 2026). This is the only location under active development.
-  Everything below refers to it.
+  2025, remodeled 2026). Preserve this location as shipped.
+- `arcades/2026-12/` — **After Hours, the active flagship**. Read its README
+  before editing. One classic-script host runs all cabinets and the floor via
+  hash routes. Keep saves under `gza.v3`. Run both December test scripts.
+  Keep the delivery and midnight surprises out of public documentation.
+  Keep the file-URL, game isolation and release rules below.
+
+## Archived July development notes
+
+The following architecture, paths and release history describe Location No. 3.
 
 Complete rebuild of github.com/oceanm42/galaxy-zone-arcade, developed on
 branch `remodel-2026`.

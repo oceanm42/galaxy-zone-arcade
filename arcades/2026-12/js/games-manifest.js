@@ -42,7 +42,7 @@
  ['Clear three boards',3,'Hit the marked charges to blast nearby bricks. Catch M for multiball and L for lasers.','One cracked brick used to cost me a service call. Now a whole row goes and people cheer.','ff8181ff00183c18'],
  ['Beat both opponents',2,'Hold A to charge a return. Move on contact to bend the shot. First to eleven.','Ed said my paddle had no wrist. Fair enough. I spent a week learning about spin.','8181899989818181'],
  ['Defeat the queen',8,'Break the queen shell with eight shots while the swarm evolves. Avoid purple spores.','Found a beetle behind the coin box in 1982. I reckon this is her granddaughter.','42247edbff7e2442'],
- ['Keep three cities through wave five',5,'Each wave improves the batteries. A drone takes the lead target every few seconds.','Mrs. Lau always protected the little house on the end. I put an extra drone over it.','18183c7e5a7effff'],
+ ['Keep three cities through wave five',5,'Survive with at least three cities. Each wave improves the batteries. A drone takes the lead target every few seconds.','Mrs. Lau always protected the little house on the end. I put an extra drone over it.','18183c7e5a7effff'],
  ['Find five treasures',5,'Dig to the gems. Collecting one detonates its chamber.','A quarter rolled under this cabinet in July. Looking for it turned into a whole game.','7effbd7e3c180000'],
  ['Clear three structures',3,'Use the paired gold pads. Rows rotate every 12 seconds. Leave cracking tiles before they fall.','My nephew turned the plans sideways. I liked his version better.','183c7effdb995a3c'],
  ['Survive five waves',5,'Ride the updraft. Armored riders need two winning passes.','The draft from the back door kept lifting my paperwork. Now it lifts the riders.','8183c7fe7c381428'],

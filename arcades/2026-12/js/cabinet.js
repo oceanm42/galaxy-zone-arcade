@@ -26,6 +26,7 @@ function cabinet(m){
     if(e.target.open){pause();if(!p.notes.includes(m.slug)){p.notes.push(m.slug);GZ.save();toast('Service slip collected')}}
   };
   function select(next){
+    if(run)GZ.Audio.clear();
     mode=next;p.modes[m.slug]=mode;GZ.save();run=null;input._reset();GZ.FX.reset();
     for(const k of ['after','classic'])$('#'+k).setAttribute('aria-pressed',k===mode);
     $('#tip').textContent=mode==='after'?m.tip:m.blurb;
@@ -42,7 +43,16 @@ function cabinet(m){
   }
   function start(){
     document.activeElement?.blur();input._reset();acc=0;
-    run=GZ.session(m,mode,input,false,n=>toast('★ Stamp '+n+' / 16'+({1:' • Welcome to the club!',4:' • Sunset paint unlocked',8:' • Check the repair bench',12:' • Night owl',16:' • Golden card'}[n]||'')));
+    if(run)GZ.Audio.clear();
+    run=GZ.session(m,mode,input,false,n=>{
+      const reward={1:'Welcome to the club!',4:'Sunset paint unlocked',8:'Midnight • Check the repair bench',12:'Night owl',16:'Golden card'};
+      toast('★ Stamp '+n+' / 16'+(reward[n]?' • '+reward[n]:''));
+      if((n===8||n===16)&&!$('.repair')){
+        const link=document.createElement('a');
+        link.href='#bench';link.className='repair';link.textContent='⚡ Visit the repair bench';
+        $('#task').after(link);
+      }
+    });
     run.reset();display();
   }
   function pause(){input._reset();if(run?.phase==='playing'){run.phase='paused';GZ.Audio.play('pause');display()}}

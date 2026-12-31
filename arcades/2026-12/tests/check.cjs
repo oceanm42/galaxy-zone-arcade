@@ -86,3 +86,20 @@ rescue.state.humanoids[0].x=ship.x;
 ship.y=590;rescue.step();assert(ship.carrying);
 ship.y=60;rescue.step();assert.equal(rescue.count,1);
 console.log('Gate, boss hit, salvage and evacuation checks passed');
+const before=GZ.data.stamps.length;
+const ghost=GZ.session(catalog[1],'after',input,true,()=>assert.fail('demo earned stamp'));
+ghost.reset();ghost.progress(6);ghost.gameOver();
+assert.equal(GZ.data.stamps.length,before);
+const noStorage={document:{querySelector:()=>({})},matchMedia:env.matchMedia,GZ_MANIFEST:catalog,
+  localStorage:{getItem(){throw Error('blocked')},setItem(){throw Error('quota')}}};
+noStorage.window=noStorage;
+vm.runInNewContext(fs.readFileSync('engine/gz-scores.js','utf8'),noStorage);
+noStorage.GZ.data.stamps.push(catalog[0].slug);noStorage.GZ.save();
+assert.equal(noStorage.GZ.data.stamps.length,1);
+assert.deepEqual(Object.keys(storage),['gza.v3']);
+for(const m of catalog){
+  const code=fs.readFileSync('games/'+m.slug+'/game.js','utf8');
+  assert(!/document\.|window\.|localStorage|AudioContext|addEventListener|requestAnimationFrame|setTimeout|setInterval|console\./.test(code));
+  assert.match(m.art,/^[0-9a-f]{16}$/);
+}
+console.log('Isolation, unavailable storage and cabinet contract checks passed');

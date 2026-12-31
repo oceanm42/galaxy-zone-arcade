@@ -26,9 +26,32 @@ function smoke(){
         check(p.modes[m.slug]===mode,'mode');
       }
     }
+    visit('floor');
+    const controls=Array.from({length:16},()=>({pressed:false}));
+    Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[{mapping:'standard',buttons:controls,axes:[0,0]}]});
+    visit(catalog[0].slug);
+    controls[0].pressed=true;pad();scene.tick(1/60,1);
+    check(!$('#overlay').textContent,'controller start');
+    controls[0].pressed=false;controls[14].pressed=true;pad();
+    check(GZ.Input.isDown('left'),'controller movement');
+    dispatchEvent(new Event('gamepaddisconnected'));
+    check($('#overlay').textContent.includes('PAUSED'),'disconnect');
+    delete navigator.getGamepads;
+    for(const hz of [30,60,120]){
+      visit(catalog[4].slug);$('#after').click();$('#pause').click();
+      let steps=0;
+      const config=GZ.games.get(catalog[4].slug),update=config.update;
+      config.update=(g,dt)=>{steps++;update(g,dt)};
+      for(let f=0;f<hz;f++)scene.tick(1/hz,f/hz);
+      config.update=update;
+      check(steps===60,'fixed clock '+hz+' '+steps);
+    }
     for(const total of [8,16]){
       p.stamps=catalog.slice(0,total).map(m=>m.slug);
       visit('bench');button('a');
+      scene.pause();check($('#hold').textContent==='Resume','panel pause');
+      $('#hold').click();scene.tick(60,60);button('a');
+      check($('.board'),'retry panel');
       for(let level=0;level<3;level++){
         const solved=panel(level);
         for(let i=0;i<solved.length;i++){

@@ -55,6 +55,8 @@ function floor(hash){
     <p>March 2026 brought a second shop. July brought the remodel, a crew of robots and one peculiar delivery. By September folks were standing out in the wet. At 74 I signed another lease. Same street. Still got the broom.</p>
     <h2>December • How I did it</h2><p>Astra 6.3 and I set up the old boards on one side of the bench and the new ones on the other. Same clock, sixty ticks per second. I made the little screens run the games themselves. Otherwise Ed would have noticed.</p>
     <p>I kept two score books. You try telling a kid with a plain paddle that the fellow with a laser beat his record fair and square.</p>
+    <details><summary>Three things under the counter</summary>
+    <p>A strip of register tape with “15” in blue pencil. A brass key with a number 2 stamped in it. A little curl of packing straw from a rainy Tuesday. Funny what you keep.</p></details>
     <p>Read the service slip on each cabinet to collect my notes. If the lights go out, check the bench.</p>`;
   }else{
     article.innerHTML=`<div class="floor">${catalog.map(m=>`<a class="machine" style="--ink:${m.accent}" href="#${revealed(m)?m.slug:'delivery'}">
