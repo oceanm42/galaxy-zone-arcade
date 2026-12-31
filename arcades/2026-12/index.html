@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sal's Galaxy Zone — Double Feature</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../street.css">
+  <style>
+    .wrap { max-width: 880px; }
+    .street { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .night { --store-accent: #ffbb60; --sky: #602559; --glow: #ff6887; }
+    .level { --store-accent: #56e5ff; --sky: #163786; --glow: #ff8433; }
+    .marquee h2 { color: var(--store-accent); font-size: 1.2rem; text-shadow: 0 0 14px var(--sky); }
+    .scene {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at bottom, var(--sky), #090917 85%);
+      border-bottom: 1px solid var(--sky);
+    }
+    .scene::before {
+      content: "";
+      position: absolute;
+      inset: 70% -50% -100%;
+      background: linear-gradient(var(--glow) 1px, transparent 1px),
+                  linear-gradient(90deg, var(--glow) 1px, transparent 1px);
+      background-size: 32px 18px;
+      transform: perspective(90px) rotateX(60deg);
+      transform-origin: top;
+      opacity: .55;
+    }
+    .door { margin: 2rem auto 3.75rem; height: 136px; width: 108px; }
+    .door::before {
+      content: "";
+      position: absolute;
+      inset: 12px 8px 0;
+      border-top: 4px solid var(--glow);
+      border-bottom: 4px solid var(--glow);
+      box-shadow: 0 0 18px -6px var(--glow);
+    }
+    .door::after { font-size: .75rem; top: 50%; }
+    .plaque { font-size: .62rem; }
+    .enter { display: block; margin-bottom: .85rem; color: var(--store-accent); font-size: .75rem; }
+    .back { display: inline-block; margin-top: 2rem; padding: 1rem; color: var(--cyan); font-size: .65rem; }
+    header .tagline { text-wrap: balance; }
+    nav { text-align: center; }
+    @media (max-width: 620px) {
+      .wrap { padding: 1.5rem 1rem; }
+      .street { grid-template-columns: 1fr; margin-top: 1.5rem; }
+      .door { height: 90px; margin: 1rem auto 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header>
+      <h1 class="sign">DOUBLE FEATURE</h1>
+      <p class="tagline">SAL'S GALAXY ZONE &middot; LOCATION&nbsp;No.&nbsp;4<br>Two floors. One quarter. Pick a door.</p>
+    </header>
+    <main class="street" aria-label="Choose an arcade">
+      <a class="store night" href="../2026-12-after-hours/index.html">
+        <div class="awning"></div>
+        <div class="marquee">
+          <div class="era">DEC 2026 &middot; 16 CABINETS</div>
+          <h2>After Hours</h2>
+          <p class="tagline">The lights are off.<br>The games are still on.</p>
+        </div>
+        <div class="scene" aria-hidden="true"><div class="door"></div></div>
+        <div class="plaque">
+          <span class="enter">Enter After Hours &raquo;</span>
+          Built with <span class="model">Astra 6.3</span>
+        </div>
+      </a>
+      <a class="store level" href="../2026-12-next-level/index.html">
+        <div class="awning"></div>
+        <div class="marquee">
+          <div class="era">DEC 2026 &middot; 16 CABINETS</div>
+          <h2>Next Level</h2>
+          <p class="tagline">New machines. New challenges.<br>Same old Sal.</p>
+        </div>
+        <div class="scene" aria-hidden="true"><div class="door"></div></div>
+        <div class="plaque">
+          <span class="enter">Enter Next Level &raquo;</span>
+          Built with <span class="model">Claude Opus 5.6</span>
+        </div>
+      </a>
+    </main>
+    <nav><a class="back" href="../../index.html">&larr; All locations</a></nav>
+  </div>
+  <script src="../../starfield.js"></script>
+</body>
+</html>

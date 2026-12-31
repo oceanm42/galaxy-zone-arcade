@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Did It: Bug Shooter | Sal's Galaxy Zone Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/arcade.css">
+</head>
+<body>
+  <article class="gz-story">
+    <h1>How I Did It: Bug Shooter</h1>
+    <p class="gz-story-byline">by Sal, Galaxy Zone Arcade</p>
+
+    <h2>Sal remembers the original cabinet</h2>
+    <p>The original had a trackball, and a trackball is a jar for whatever is on people's hands. Every Monday I took it out and cleaned the rollers with a toothbrush. A nurse named Rosalind played it after the night shift, still in her white shoes, before the buses got crowded. She watched me do it once and didn't say anything. Next morning there was a box of surgical gloves on the counter with a note. "For you or for them, I don't care which." She held the high score most of that winter. Cleanest trackball in Oregon.</p>
+
+    <h2>What the next level changed</h2>
+    <p>Last time the bug was a row of blue dots. Now every piece has legs, and the legs are busy. It crawls instead of hopping from square to square. Shoot it in the middle and the back half grows a head and carries on, which I have also seen at committee meetings.</p>
+    <p>The mushrooms are solid now. You can't walk through them, same as 1980. The summer version let you, and I'll be honest, I hadn't noticed until I got stuck behind one. When you lose a life, the garden fixes itself, one mushroom at a time, and you get five points each while you stand there feeling bad.</p>
+    <p>Remix puts tools in the dirt. A hose, a pair of shears, a bug lamp, and gloves. The gloves are for Rosalind. And every fifth wave you meet the lady whose children you've been shooting.</p>
+
+    <h2>The spell that did it</h2>
+    <div class="gz-prompt-box">I want it to crawl. Not slide, crawl, with legs. If it touches
+a poisoned mushroom it should lose its mind and come straight
+at me. The spider pays more the closer it is when I shoot it,
+because people who let a spider get that close should get
+something for it. Then make me a night garden with tools lying
+around, and put whoever is in charge of all this at the end of
+the fifth one. Give her a crown so I know.</div>
+
+    <h2>Under the hood</h2>
+    <ul>
+      <li>Only the head makes decisions. Every piece behind it goes where the piece in front just was. So when you cut it, the new head already knows which way it was going.</li>
+      <li>A shot covers a lot of ground between two looks at the clock, so the machine checks it every eleven dots along the way. Nothing slips through.</li>
+      <li>The flea counts the mushrooms in the bottom half before it bothers to show up. Fewer than six and it figures you need more.</li>
+      <li>In the demo the machine looks at every spot it could walk to, crosses out the ones near trouble, and picks from what's left. I tried that with restaurants. Works fine.</li>
+    </ul>
+    <p>Joystick put a paw on the screen when the spider came out. He missed by an inch. Six hundred points, tops.</p>
+
+    <div class="gz-back-links">
+      <a href="index.html">Play it</a>
+      <a href="../../index.html">Arcade</a>
+    </div>
+  </article>
+</body>
+</html>

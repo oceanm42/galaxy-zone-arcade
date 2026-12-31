@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Did It: Cube Hopper | Sal's Galaxy Zone Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/arcade.css">
+</head>
+<body>
+  <article class="gz-story">
+    <h1>How I Did It: Cube Hopper</h1>
+    <p class="gz-story-byline">by Sal, Galaxy Zone Arcade</p>
+
+    <h2>Sal remembers the original cabinet</h2>
+    <p>This is the one that swore. Not in English, but you knew. A retired schoolteacher named Lorna Pruitt came in every Tuesday with her grandson, and the first time the little fella got squashed and let loose, she put down her purse and said, "Well, he's not wrong." The boy got one quarter. She got the other three. She had a rule about not hopping anywhere you couldn't hop back from. I've thought about that since.</p>
+
+    <h2>What the next level changed</h2>
+    <p>The summer version had a purple circle on it. The circle had a nose. I'm told that was the hero. Now he's a proper character. He looks where he's going, he squashes when he lands, and when it all goes wrong he says so in a balloon.</p>
+    <p>The rules get meaner the way they used to. First level, one hop does it. Then two. Then if you touch a finished cube it takes it back, and you start hearing yourself mutter. The two characters who walk on the sides of the cubes are here too. They think the wall is the floor. I had a tenant like that.</p>
+    <p>Remix has other shapes to stand on, some ice, some cubes that don't care to be stood on twice, and a button that throws paint once you've earned it. The snake from Classic has a mother. She's on the fifth board. She's wrapped around it.</p>
+
+    <h2>The spell that did it</h2>
+    <div class="gz-prompt-box">Give me the fella with the nose, but a face this time, front
+and back. When he loses, he cusses, in a balloon, and I
+want it to be all punctuation so nobody writes in.
+The snake should be able to follow me right off the edge if
+I'm on the disc and it isn't looking down.
+Then other shapes. Then a snake that doesn't fit on the
+board. Give me a fair way to beat it. I don't have fire, I
+have feet.</div>
+
+    <h2>Under the hood</h2>
+    <ul>
+      <li>Every cube has a row and a seat number, and that's enough to know where it sits and who its neighbors are. The other shapes in Remix are the same trick with different seats taken out.</li>
+      <li>The snake counts hops. From every cube it knows how many it would take to reach you, and it picks the smaller number. When you ride a disc it goes to where you left from. That's why it falls. It's not stupid, it's loyal.</li>
+      <li>Holding the stick keeps you hopping, but only after a beat. That beat is about an eighth of a second and it's the difference between one hop and an ambulance.</li>
+      <li>The cursing is nine notes picked by a formula and played too fast. There are three versions. I have a favorite.</li>
+    </ul>
+    <p>The cat, Joystick, will not watch the big snake. He'll sit in the room. He just faces the other way.</p>
+
+    <div class="gz-back-links">
+      <a href="index.html">Play it</a>
+      <a href="../../index.html">Arcade</a>
+    </div>
+  </article>
+</body>
+</html>

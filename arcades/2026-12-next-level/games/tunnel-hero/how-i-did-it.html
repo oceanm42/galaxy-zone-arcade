@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Did It: Tunnel Hero | Sal's Galaxy Zone Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/arcade.css">
+</head>
+<body>
+  <article class="gz-story">
+    <h1>How I Did It: Tunnel Hero</h1>
+    <p class="gz-story-byline">by Sal, Galaxy Zone Arcade</p>
+
+    <h2>Sal remembers the original cabinet</h2>
+    <p>My landlord back then was a man named Gus who did not care for video games. He came by in the spring of 1983 to complain about a drain, saw a fella on a screen digging a trench, and stood there with his arms folded. "He's not shoring up the sides," he said. He played for two hours. He never once dug under a rock. He told me it was the only machine in the building with a real job.</p>
+
+    <h2>What the next level changed</h2>
+    <p>The tunnels used to be squares. You took a square, you got a square. Now the dirt comes away round, where you actually are, and if you dig two tunnels side by side there's a thin little wall left between them. Monsters respect that wall. Until they don't.</p>
+    <p>The pump takes four squeezes, like it did, and you can see the poor thing's opinion of each one. Rocks groan before they drop. If you crush a couple of them at once it pays like it should. And I got back my favorite part, which is that in Classic the tune only plays while you're walking. Stop and it stops. I had people in 1982 who thought the speaker was broken.</p>
+    <p>Remix goes further down than I ever had permission for. Gems, dynamite, lava that runs downhill like it ought to, a mole with a drill on his face. On the fifth round the ground shakes. It's not the drill.</p>
+
+    <h2>The spell that did it</h2>
+    <div class="gz-prompt-box">The dirt should come away where I dig, not in tiles. I want to
+see the edges. Four pumps, and let me see them worry.
+Rocks have to complain before they fall, so if it lands on
+me I've got nobody to write to.
+And the music only plays when I walk. You'll think that's
+a bug. It isn't.
+Then make another one that goes deeper. Give me something
+I shouldn't have (dynamite) and somebody it was a bad idea
+to wake up. Let me get him by the tail.</div>
+
+    <h2>Under the hood</h2>
+    <ul>
+      <li>There are two dirts. One is a picture that gets rubbed away with a round eraser. The other is a grid that remembers which walls you've been through. They have to agree, or things walk through walls, and in the beginning they did.</li>
+      <li>The walking tune is sixty-four little sounds in a row. Every so many hundredths of a second of actual walking, it plays the next one. Stand still and it holds your place, like a thumb in a book.</li>
+      <li>Before the old thing comes through, the game draws the line it's going to take and shakes that dirt for about a second. It never cheats and picks a new line. It's old, it's not dishonest.</li>
+      <li>Lava looks for a way down first. If there isn't one, it splits left and right with whatever it's got left. That's also how my basement flooded in '96.</li>
+    </ul>
+    <p>Gus still sends a card at Christmas. This year I sent him the link. He wrote back, "Better. Still no shoring."</p>
+
+    <div class="gz-back-links">
+      <a href="index.html">Play it</a>
+      <a href="../../index.html">Arcade</a>
+    </div>
+  </article>
+</body>
+</html>

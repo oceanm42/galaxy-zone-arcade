@@ -1,10 +1,9 @@
 #!/bin/bash
-# Serve the whole Galaxy Zone franchise (all three locations) locally.
-# Needed to PLAY the March 2026 location (it uses ES modules); the other
-# two, and this landing page, also work straight from file://.
+# Serve the whole Galaxy Zone franchise (all four locations) locally.
+# Optional. All four locations also run directly from disk.
 PORT="${1:-8080}"
 echo "  ╔══════════════════════════════════════════╗"
-echo "  ║   SAL'S GALAXY ZONE — THREE LOCATIONS    ║"
+echo "  ║   SAL'S GALAXY ZONE — FOUR LOCATIONS     ║"
 echo "  ║   http://localhost:$PORT                   ║"
 echo "  ╚══════════════════════════════════════════╝"
 cd "$(dirname "$0")"
