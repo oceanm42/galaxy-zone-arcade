@@ -265,6 +265,19 @@
   function startLevel(g) {
     var S = g.state;
     S.grid = buildGrid();
+    S.gates = [];
+    if(g.night){
+      // Cut through thin partitions only. Original routes always stay open.
+      for(let r=2;r<ROWS-2;r++) for(let c=2;c<COLS-2;c++){
+        if(S.grid[r][c]!=='#')continue;
+        const tunnel = (S.grid[r-1][c]==='.' && S.grid[r+1][c]==='.') ||
+                       (S.grid[r][c-1]==='.' && S.grid[r][c+1]==='.');
+        if(!tunnel)continue;
+        const slot=(r*3+c+g.level)%6;
+        if(!slot)S.grid[r][c]=' ';
+        if(slot===2)S.gates.push({r,c});
+      }
+    }
     S.dotsRemaining = countDots(S.grid);
     S.totalDotsThisLevel = S.dotsRemaining;
     S.dotsEatenThisLevel = 0;
@@ -733,6 +746,11 @@
     },
 
     update: function (g, dt) {
+      g.state.gates.forEach(({r,c},i)=>{
+        const open=(Math.floor(g.time/4)+i)%2===0;
+        const occupied=[g.state.player,...g.state.ghosts].some(a=>Math.abs(a.row-r)+Math.abs(a.col-c)<=1);
+        if(open||!occupied)g.state.grid[r][c]=open?' ':'#';
+      });
       var S = g.state;
       S.pelletClock += dt;
 
@@ -788,6 +806,10 @@
     render: function (g, ctx) {
       var S = g.state;
       drawMaze(ctx, S);
+      S.gates.forEach(({r,c})=>{
+        ctx.fillStyle='#ffbe50';
+        ctx.fillRect(px(c)-6,py(r)-1,12,S.grid[r][c]==='#'?5:1);
+      });
       if (S.fruit) drawFruit(ctx, S.fruit);
       drawGhosts(ctx, S, g);
       drawPlayer(ctx, S, g);

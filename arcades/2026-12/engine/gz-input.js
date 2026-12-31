@@ -27,6 +27,10 @@
   };
 
   // Codes the engine prevents default browser behavior for (scrolling etc.)
+  for(const [action,code] of Object.entries(GZ.data.keys)){
+    for(const a in ACTION_KEYS) ACTION_KEYS[a]=ACTION_KEYS[a].filter(k=>k!==code);
+    ACTION_KEYS[action].push(code);
+  }
   var CLAIMED_CODES = {};
   Object.keys(ACTION_KEYS).forEach(function (action) {
     ACTION_KEYS[action].forEach(function (code) { CLAIMED_CODES[code] = true; });
@@ -60,6 +64,7 @@
   }
 
   function onKeyDown(e) {
+    if(e.target.closest?.("button,a") && ["Space","Enter"].includes(e.code))return;
     if (CLAIMED_CODES[e.code]) e.preventDefault();
     if (!down[e.code]) justPressed[e.code] = true;
     down[e.code] = true;
@@ -97,14 +102,14 @@
      * is the logical-800x600 game canvas; touch buttons live outside it and
      * report through _virtualPress/_virtualRelease instead.
      */
-    attach: function (canvas) {
+    attach: function (canvas, signal) {
       canvasEl = canvas;
-      window.addEventListener('keydown', onKeyDown, { passive: false });
-      window.addEventListener('keyup', onKeyUp, { passive: false });
-      canvas.addEventListener('pointerdown', onPointerDown, { passive: false });
-      canvas.addEventListener('pointermove', onPointerMove, { passive: false });
-      window.addEventListener('pointerup', onPointerUp, { passive: false });
-      window.addEventListener('pointercancel', onPointerUp, { passive: false });
+      window.addEventListener('keydown', onKeyDown, { passive: false, signal });
+      window.addEventListener('keyup', onKeyUp, { passive: false, signal });
+      canvas.addEventListener('pointerdown', onPointerDown, { passive: false, signal });
+      canvas.addEventListener('pointermove', onPointerMove, { passive: false, signal });
+      window.addEventListener('pointerup', onPointerUp, { passive: false, signal });
+      window.addEventListener('pointercancel', onPointerUp, { passive: false, signal });
       canvas.style.touchAction = 'none';
     },
 

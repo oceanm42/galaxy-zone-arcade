@@ -17,7 +17,7 @@
   var MAX_TEXTS = 24;
 
   function prefersReducedMotion() {
-    try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+    try { return GZ.data.reduce || window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
     catch (e) { return false; }
   }
 
@@ -75,6 +75,7 @@
     },
 
     flash: function (color, dur) {
+      if(GZ.data.flash)return;
       if (prefersReducedMotion()) return;
       flashState.color = color || '#fff';
       flashState.dur = dur != null ? dur : 0.12;

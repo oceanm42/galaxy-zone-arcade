@@ -22,7 +22,7 @@
     if (!AC) return; // no Web Audio support: fail silently, never throw
     ctx = new AC();
     masterGain = ctx.createGain();
-    masterGain.gain.value = muted ? 0 : 1;
+    masterGain.gain.value = muted ? 0 : GZ.data.volume;
     masterGain.connect(ctx.destination);
   }
 
@@ -46,7 +46,11 @@
   function voice(type, freq, t0, dur, vol, endFreq) {
     if (!ctx) return;
     var osc = ctx.createOscillator();
-    osc.type = type;
+    const bank=GZ.bank||0;
+    const ratio=1+bank*.034;
+    freq*=ratio;
+    if(endFreq)endFreq*=ratio;
+    osc.type = type==='square'?['square','triangle','sawtooth','sine'][bank%4]:type;
     osc.frequency.setValueAtTime(Math.max(1, freq), t0);
     if (endFreq && endFreq !== freq) {
       osc.frequency.exponentialRampToValueAtTime(Math.max(1, endFreq), t0 + dur);
@@ -112,6 +116,7 @@
       [523, 659, 784, 1046, 1318].forEach(function (f, i) { voice('square', f, t + i * 0.06, 0.18, 0.2); });
     },
     coin: function (t) { voice('square', 988, t, 0.06, 0.18); voice('square', 1318, t + 0.06, 0.16, 0.2); },
+    stamp: function(t){noiseBurst(t,.08,.5,680);voice('square',100,t,.12,.24,35);voice('triangle',1680,t+.12,.25,.15,850);},
     click: function (t) { voice('square', 600, t, 0.04, 0.09); }
   };
 
@@ -144,9 +149,23 @@
       voice(opts.type || 'sine', opts.freq || 440, ctx.currentTime, opts.dur || 0.15, opts.vol != null ? opts.vol : 0.2, opts.endFreq);
     },
 
+    mix(){
+      if(masterGain)masterGain.gain.value=muted?0:GZ.data.volume;
+      if(this.rain)this.rain.gain.value=muted?0:GZ.data.rain*.12;
+    },
+    ambient(){
+      unlock();
+      if(!ctx||this.rain)return;
+      const source=ctx.createBufferSource(), filter=ctx.createBiquadFilter();
+      source.buffer=getNoiseBuffer();source.loop=true;
+      filter.type='lowpass';filter.frequency.value=1200;
+      this.rain=ctx.createGain();
+      source.connect(filter).connect(this.rain).connect(ctx.destination);
+      this.mix();source.start();
+    },
     toggleMuted: function () {
-      muted = !muted;
-      if (masterGain) masterGain.gain.value = muted ? 0 : 1;
+      muted = !muted;this.mix();
+      if (masterGain) masterGain.gain.value = muted ? 0 : GZ.data.volume;
       try { GZ.Scores && GZ.Scores.setMuted && GZ.Scores.setMuted(muted); } catch (e) { /* private mode etc. */ }
       return muted;
     },

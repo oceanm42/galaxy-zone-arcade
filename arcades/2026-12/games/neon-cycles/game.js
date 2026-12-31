@@ -101,6 +101,13 @@
   function setupRound(g) {
     var S = g.state;
     S.grid = new Uint8Array(COLS * ROWS);
+    S.blocks=[];
+    if(g.night){
+      for(const x of [23,76])for(const y of [18,53])for(let j=-6;j<=6;j++){
+        S.blocks.push([x+j,y]);
+        S.grid[gridIdx(x+j,y)]=1;
+      }
+    }
     S.floodSeen = new Int32Array(COLS * ROWS);
     S.floodStamp = 0;
     S.floodQueue = new Int32Array(FLOOD_CAP * 5);
@@ -231,6 +238,11 @@
         derez(g, cyc);
         return;
       }
+      if(g.night && cyc.isPlayer && S.boosting && (nx+ny+100)%9<3){
+        S.grid[gridIdx(cyc.x,cyc.y)]=0;
+        cyc.pts.push({x:pxOf(cyc.x),y:pyOf(cyc.y)});
+        cyc.pts.push({x:pxOf(nx),y:pyOf(ny),gap:true});
+      }
       cyc.x = nx; cyc.y = ny;
       S.grid[gridIdx(nx, ny)] = 1;
     }
@@ -249,6 +261,7 @@
     S.roundPhase = playerWon ? 'won' : 'lost';
     S.roundTimer = ROUND_END_PAUSE;
     if (playerWon) {
+      if(g.night)g.progress(g.count+1);
       g.addScore(1000);
       g.fx.text(400, 260, '+1000 ROUND WON', { color: S.tint, size: 13 });
       g.fx.flash(S.tint, 0.25);
@@ -296,7 +309,7 @@
       ctx.globalAlpha = cyc.alive ? 0.85 : 0.3;
       ctx.beginPath();
       ctx.moveTo(cyc.pts[0].x, cyc.pts[0].y);
-      for (var i = 1; i < cyc.pts.length; i++) ctx.lineTo(cyc.pts[i].x, cyc.pts[i].y);
+      for (var i = 1; i < cyc.pts.length; i++) ctx[cyc.pts[i].gap?'moveTo':'lineTo'](cyc.pts[i].x,cyc.pts[i].y);
       ctx.lineTo(head.x, head.y);
       ctx.stroke();
       ctx.globalAlpha = 1;
@@ -417,6 +430,8 @@
     render: function (g, ctx) {
       var S = g.state;
       drawArena(ctx, S, g);
+      ctx.fillStyle='#ff7548';
+      S.blocks.forEach(([x,y])=>ctx.fillRect(pxOf(x)-4,pyOf(y)-4,8,8));
       for (var i = S.cycles.length - 1; i >= 0; i--) drawCycle(ctx, S.cycles[i], g);
       drawBoostMeter(ctx, S, g);
 

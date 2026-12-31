@@ -239,6 +239,13 @@
   function destroyBrick(g, brick, ball) {
     var S = g.state;
     brick.alive = false;
+    if(g.night && brick.charge){
+      g.audio.play('explode');
+      for(const near of S.bricks){
+        if(near.alive && near.type!=='gold' && Math.abs(near.row-brick.row)<=1 &&
+          Math.abs(near.col-brick.col)<=1)destroyBrick(g,near,null);
+      }
+    }
     g.addScore(brick.points * 10);
     g.fx.burst(brick.x + brick.w / 2, brick.y + brick.h / 2, { color: brick.color, count: 14, speed: 160, life: 0.4, size: 3 });
     g.audio.play('hit');
@@ -393,6 +400,12 @@
     },
 
     update: function (g, dt) {
+      if(g.night)for(const b of g.state.bricks){
+        if(!b.alive)continue;
+        b.charge=b.type!=='gold' && (b.row*3+b.col+g.level)%7===0;
+        b.baseY??=b.y;
+        b.y=b.baseY+12*Math.sin(g.time*1.6+b.col*.5);
+      }
       var S = g.state;
       var input = g.input;
 
@@ -599,6 +612,7 @@
       } else if (g.phase === 'playing' && S.balls.some(function (b) { return b.awaitingServe; })) {
         g.draw.text(ctx, 'A / CLICK TO SERVE', 400, 340, { size: 10, color: '#ffe600', align: 'center' });
       }
+      for(const b of S.bricks)if(b.alive&&b.charge)g.sprite(ctx,b.x+b.w/2,b.y+b.h/2,2);
     }
   });
 })();
